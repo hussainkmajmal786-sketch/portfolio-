@@ -99,6 +99,9 @@ footer .heart{color:var(--ember); animation:beat 1.2s ease-in-out infinite; disp
 .reveal.in{opacity:1; transform:translateY(0);}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}.reveal{opacity:1; transform:none;}}
 </style>
+<!-- Pixel theme (8-bit skin) -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pixel.css">
 </head>
 <body>
 <nav aria-label="Primary navigation">
@@ -188,5 +191,6 @@ footer .heart{color:var(--ember); animation:beat 1.2s ease-in-out infinite; disp
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 })();
 </script>
+<script src="pixel.js" defer></script>
 </body>
 </html>
