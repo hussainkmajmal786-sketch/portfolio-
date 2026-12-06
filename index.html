@@ -816,6 +816,20 @@ footer .heart{color:var(--ember); animation:beat 1.2s ease-in-out infinite; disp
     </span>
   </div>
 
+  <!-- 3D portrait: drop your photo in as photo.jpg (portrait, ~4:5) -->
+  <figure class="hero-photo" id="heroPhoto">
+    <div class="hp-stage" id="hpStage">
+      <div class="hp-layer hp-back" aria-hidden="true"></div>
+      <div class="hp-layer hp-frame" aria-hidden="true"></div>
+      <div class="hp-card">
+        <img src="photo.jpg" alt="Portrait of Ajmal Hussain" width="800" height="1000"
+             onerror="this.closest('.hero-photo').classList.add('no-photo'); this.remove();">
+        <span class="hp-fallback" aria-hidden="true">AH</span>
+      </div>
+    </div>
+    <figcaption>Fig. 01 — Ajmal Hussain, Thrissur</figcaption>
+  </figure>
+
   <div class="scroll-hint" aria-hidden="true">
     scroll if you're curious
     <span class="arrow"></span>
@@ -1275,6 +1289,31 @@ footer .heart{color:var(--ember); animation:beat 1.2s ease-in-out infinite; disp
   document.querySelectorAll('a, button, .chip, .fact-card, .exp-card, .project').forEach(function(el){
     el.addEventListener('mouseenter', function(){ blob.classList.add('big'); });
     el.addEventListener('mouseleave', function(){ blob.classList.remove('big'); });
+  });
+})();
+
+// ============ 3D PORTRAIT TILT ============
+(function(){
+  var stage = document.getElementById('hpStage');
+  var hero = document.getElementById('hero');
+  if (!stage || !hero) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  var raf = null;
+  hero.addEventListener('mousemove', function(e){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = null;
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+      var y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+      stage.style.setProperty('--ry', (-14 + x * 22).toFixed(2) + 'deg');
+      stage.style.setProperty('--rx', (6 - y * 14).toFixed(2) + 'deg');
+    });
+  });
+  hero.addEventListener('mouseleave', function(){
+    stage.style.removeProperty('--ry');
+    stage.style.removeProperty('--rx');
   });
 })();
 
