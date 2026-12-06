@@ -3,1468 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ajmal Hussain — Builder, Tinkerer, Coordinator</title>
-<meta name="description" content="Portfolio of Ajmal Hussain — software developer from Thrissur building AI agents, IoT systems, and community programs.">
+<title>Ajmal Hussain — a pixel film in six scenes</title>
+<meta name="description" content="Portfolio of Ajmal Hussain — software developer from Thrissur building agentic AI, IoT systems, and maker communities. Told as a pixel-art film in six scenes.">
 <meta name="author" content="Ajmal Hussain">
-<meta name="keywords" content="Ajmal Hussain, software developer, Thrissur, Kerala, AI agents, IoT, embedded systems, IEEE, portfolio">
+<meta name="keywords" content="Ajmal Hussain, software developer, Thrissur, Kerala, agentic AI, IoT, Arduino, embedded systems, IEEE, CEK, portfolio, pixel art">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Ajmal Hussain — Builder, Tinkerer, Coordinator">
-<meta property="og:description" content="Software developer from Thrissur, co-founder & creative lead at Nexr, building AI agents, IoT systems, and community programs.">
+<meta property="og:title" content="Ajmal Hussain — a pixel film in six scenes">
+<meta property="og:description" content="Software developer from Thrissur, co-founder & creative lead at Nexr, building agentic AI, IoT systems, and maker communities.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ajmal Hussain — Builder, Tinkerer, Coordinator">
-<meta name="twitter:description" content="Software developer from Thrissur, co-founder & creative lead at Nexr, building AI agents, IoT systems, and community programs.">
+<meta name="twitter:title" content="Ajmal Hussain — a pixel film in six scenes">
+<meta name="twitter:description" content="Software developer from Thrissur, co-founder & creative lead at Nexr, building agentic AI, IoT systems, and maker communities.">
 
-<!-- Favicon -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a9c6e8'/><path d='M8 50 Q50 14 92 50 Q50 86 8 50Z' fill='%23fffaf1' stroke='%231b1d3a' stroke-width='5'/><circle cx='50' cy='50' r='15' fill='%233b4fa0'/><circle cx='50' cy='50' r='7' fill='%23141a3a'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%2307080f'/><path fill='%23ff6a3d' d='M4 7h8v5H4z'/><path fill='%232a1c14' d='M5 2h6v2H5zM4 3h1v2H4z'/><path fill='%23c98a5e' d='M5 4h6v3H5z'/><path fill='%23ffd166' d='M2 13h12v1H2z'/></svg>">
+<meta name="theme-color" content="#07080f">
 
-<!-- Theme Color -->
-<meta name="theme-color" content="#0d1026">
-
-<!-- Preconnect for fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-/* ============ FOUNDATION ============ */
-:root{
-  --paper: #f4ede1;
-  --paper-deep: #ead9bd;
-  --ink: #1b1714;
-  --ink-soft: #4a3f36;
-  --ember: #ff5a1f;
-  --leaf: #1f6b3a;
-  --cobalt: #2a3eff;
-  --butter: #ffd166;
-  --rose: #ef476f;
-  --line: #1b1714;
-}
-
-*{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
-
-body{
-  font-family:'JetBrains Mono', ui-monospace, monospace;
-  background:var(--paper);
-  color:var(--ink);
-  overflow-x:hidden;
-  line-height:1.6;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(255,90,31,.06), transparent 45%),
-    radial-gradient(circle at 85% 60%, rgba(42,62,255,.05), transparent 50%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-
-::selection{background:var(--ember); color:var(--paper);}
-a{color:inherit; text-decoration:none;}
-
-/* ============ DECORATIVE CURSOR BLOB ============ */
-.blob{
-  position:fixed; top:0; left:0;
-  width:28px; height:28px;
-  background:var(--ember);
-  border-radius:50%;
-  mix-blend-mode:multiply;
-  pointer-events:none;
-  z-index:9999;
-  transition:transform .15s ease, width .25s, height .25s, background .25s;
-  transform:translate(-50%,-50%);
-  will-change:left,top;
-}
-.blob.big{width:70px; height:70px; background:var(--butter);}
-@media (hover:none){.blob{display:none;}}
-
-/* ============ SKIP LINK (Accessibility) ============ */
-.skip-link{
-  position:absolute; top:-100%; left:16px;
-  background:var(--ink); color:var(--paper);
-  padding:12px 20px; border-radius:0 0 8px 8px;
-  z-index:200; font-size:14px;
-  transition:top .2s;
-}
-.skip-link:focus{top:0;}
-
-/* ============ NAV ============ */
-nav{
-  position:fixed;
-  top:22px; left:50%;
-  transform:translateX(-50%);
-  z-index:100;
-  background:var(--ink);
-  color:var(--paper);
-  padding:10px 22px;
-  border-radius:999px;
-  display:flex; gap:22px;
-  font-size:13px;
-  letter-spacing:.04em;
-  box-shadow: 6px 6px 0 var(--ember);
-  border:2px solid var(--ink);
-}
-nav a{position:relative; transition:color .2s;}
-nav a:hover, nav a:focus-visible{color:var(--butter); outline:none;}
-nav a::after{
-  content:''; position:absolute; left:0; bottom:-4px;
-  width:0; height:2px; background:var(--butter);
-  transition:width .25s;
-}
-nav a:hover::after, nav a:focus-visible::after{width:100%;}
-nav a.nav-resume{
-  background:var(--butter);
-  color:var(--ink);
-  padding:3px 12px;
-  border-radius:999px;
-  font-weight:600;
-}
-nav a.nav-resume:hover, nav a.nav-resume:focus-visible{
-  background:var(--ember);
-  color:var(--paper);
-}
-nav a.nav-resume::after{display:none;}
-
-@media (max-width:680px){
-  nav{gap:14px; font-size:11px; padding:9px 16px;}
-}
-
-/* ============ HERO ============ */
-.hero{
-  min-height:100vh;
-  padding:140px 6vw 80px;
-  position:relative;
-  display:flex; flex-direction:column; justify-content:center;
-}
-
-.hero-kicker{
-  display:inline-flex; align-items:center; gap:10px;
-  font-family:'JetBrains Mono', monospace;
-  font-size:12px; letter-spacing:.25em;
-  text-transform:uppercase;
-  color:var(--ink-soft);
-  margin-bottom:28px;
-  opacity:0; animation:fadeUp .8s .1s forwards;
-}
-.hero-kicker .dot{
-  width:8px; height:8px; background:var(--leaf);
-  border-radius:50%;
-  box-shadow:0 0 0 0 rgba(31,107,58,.6);
-  animation:pulse 2s infinite;
-}
-@keyframes pulse{
-  0%{box-shadow:0 0 0 0 rgba(31,107,58,.6);}
-  70%{box-shadow:0 0 0 14px rgba(31,107,58,0);}
-  100%{box-shadow:0 0 0 0 rgba(31,107,58,0);}
-}
-
-h1.name{
-  font-family:'Fraunces', serif;
-  font-weight:900;
-  font-size:clamp(3.2rem, 11vw, 11rem);
-  line-height:.92;
-  letter-spacing:-.04em;
-  margin-bottom:10px;
-}
-h1.name .word{
-  display:inline-block;
-  opacity:0;
-  animation:fadeUp .9s forwards;
-}
-h1.name .word:nth-child(1){animation-delay:.2s;}
-h1.name .word:nth-child(2){animation-delay:.35s;}
-h1.name .word:nth-child(3){animation-delay:.5s;}
-h1.name .word:nth-child(4){animation-delay:.65s;}
-
-h1.name .accent{
-  color:var(--ember);
-  font-style:italic;
-  position:relative;
-}
-h1.name .accent::after{
-  content:'';
-  position:absolute; left:-4%; bottom:8%;
-  width:108%; height:18%;
-  background:var(--butter);
-  z-index:-1;
-  transform:rotate(-1.5deg);
-  opacity:.7;
-}
-
-.tagline{
-  font-family:'Fraunces', serif;
-  font-style:italic;
-  font-weight:400;
-  font-size:clamp(1.15rem, 2.4vw, 1.7rem);
-  color:var(--ink-soft);
-  max-width:780px;
-  margin-top:30px;
-  opacity:0; animation:fadeUp .9s .9s forwards;
-}
-.tagline em{color:var(--cobalt); font-weight:600; font-style:normal;}
-
-.meta-row{
-  display:flex; flex-wrap:wrap; gap:24px;
-  margin-top:46px;
-  font-size:13px; letter-spacing:.05em;
-  opacity:0; animation:fadeUp .9s 1.1s forwards;
-}
-.meta-row span{display:flex; align-items:center; gap:8px;}
-.meta-row svg{width:16px; height:16px; flex-shrink:0;}
-
-/* scribble doodles around hero */
-.doodle{position:absolute; pointer-events:none;}
-.doodle-1{top:22%; right:8%; width:180px; animation:float 6s ease-in-out infinite;}
-.doodle-2{bottom:18%; right:16%; width:120px; animation:float 7s ease-in-out infinite reverse;}
-.doodle-3{top:45%; left:3%; width:90px; animation:spin 18s linear infinite;}
-
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(-5deg);}
-  50%{transform:translateY(-18px) rotate(3deg);}
-}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-@media (max-width:720px){
-  .doodle-1{width:100px; top:14%;}
-  .doodle-2{width:70px;}
-  .doodle-3{display:none;}
-}
-
-/* scroll hint */
-.scroll-hint{
-  position:absolute; bottom:30px; left:6vw;
-  font-family:'Caveat', cursive;
-  font-size:22px; color:var(--ink-soft);
-  display:flex; align-items:center; gap:10px;
-  opacity:0; animation:fadeUp 1s 1.4s forwards;
-}
-.scroll-hint .arrow{
-  width:40px; height:2px; background:var(--ink-soft);
-  position:relative;
-}
-.scroll-hint .arrow::after{
-  content:''; position:absolute; right:0; top:-4px;
-  width:10px; height:10px;
-  border-right:2px solid var(--ink-soft);
-  border-bottom:2px solid var(--ink-soft);
-  transform:rotate(-45deg);
-}
-
-/* ============ SECTION CHROME ============ */
-section{padding:120px 6vw; position:relative;}
-
-.section-head{
-  display:flex; align-items:baseline; gap:20px;
-  margin-bottom:60px;
-  flex-wrap:wrap;
-}
-.section-num{
-  font-family:'JetBrains Mono', monospace;
-  font-size:14px;
-  color:var(--ember);
-  letter-spacing:.2em;
-}
-.section-title{
-  font-family:'Fraunces', serif;
-  font-weight:900;
-  font-size:clamp(2.2rem, 6vw, 4.5rem);
-  letter-spacing:-.03em;
-  line-height:1;
-}
-.section-title em{
-  font-style:italic;
-  color:var(--cobalt);
-}
-
-/* ============ ABOUT ============ */
-.about{background:var(--paper-deep); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);}
-.about-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:60px;
-  align-items:start;
-}
-.about-text{
-  font-family:'Fraunces', serif;
-  font-size:clamp(1.15rem, 1.8vw, 1.45rem);
-  line-height:1.55;
-  color:var(--ink);
-}
-.about-text p{margin-bottom:22px;}
-.about-text .highlight{
-  background:var(--butter);
-  padding:2px 8px;
-  border-radius:4px;
-  box-decoration-break:clone;
-  -webkit-box-decoration-break:clone;
-}
-
-.about-facts{
-  display:flex; flex-direction:column; gap:18px;
-  font-size:14px;
-}
-.fact-card{
-  border:2px solid var(--ink);
-  background:var(--paper);
-  padding:20px 22px;
-  border-radius:14px;
-  box-shadow: 5px 5px 0 var(--ink);
-  transition:transform .2s, box-shadow .2s;
-  position:relative;
-}
-.fact-card:hover{
-  transform:translate(-3px,-3px);
-  box-shadow:8px 8px 0 var(--ink);
-}
-.fact-card:nth-child(2){
-  background:var(--ember); color:var(--paper);
-  transform:rotate(-1.5deg);
-}
-.fact-card:nth-child(2):hover{transform:rotate(-1.5deg) translate(-3px,-3px);}
-.fact-card:nth-child(3){
-  background:var(--cobalt); color:var(--paper);
-  transform:rotate(1deg);
-}
-.fact-card:nth-child(3):hover{transform:rotate(1deg) translate(-3px,-3px);}
-
-.fact-label{
-  font-family:'JetBrains Mono', monospace;
-  font-size:11px; letter-spacing:.2em;
-  text-transform:uppercase;
-  opacity:.7;
-  margin-bottom:6px;
-}
-.fact-value{
-  font-family:'Fraunces', serif;
-  font-size:1.3rem;
-  font-weight:600;
-}
-
-@media (max-width:880px){
-  .about-grid{grid-template-columns:1fr; gap:40px;}
-}
-
-/* ============ PROJECTS ============ */
-.projects-list{
-  display:flex; flex-direction:column;
-  border-top:2px solid var(--ink);
-}
-.project{
-  border-bottom:2px solid var(--ink);
-  padding:38px 8px;
-  display:grid;
-  grid-template-columns: 80px 1fr auto;
-  gap:30px;
-  align-items:center;
-  cursor:pointer;
-  transition:background .3s, padding .3s;
-  position:relative;
-  overflow:hidden;
-}
-.project::before{
-  content:'';
-  position:absolute; inset:0;
-  background:var(--ember);
-  transform:translateY(100%);
-  transition:transform .35s cubic-bezier(.7,.1,.2,1);
-  z-index:0;
-}
-.project:hover::before{transform:translateY(0);}
-.project:hover{color:var(--paper); padding-left:28px;}
-.project > *{position:relative; z-index:1;}
-
-.project:hover .project-tag{border-color:var(--paper); color:var(--paper);}
-.project:hover .project-arrow{transform:translateX(8px) rotate(-45deg);}
-
-.project-num{
-  font-family:'JetBrains Mono', monospace;
-  font-size:13px;
-  opacity:.5;
-}
-
-.project-body h3{
-  font-family:'Fraunces', serif;
-  font-weight:600;
-  font-size:clamp(1.4rem, 3.5vw, 2.6rem);
-  line-height:1.1;
-  margin-bottom:8px;
-  letter-spacing:-.02em;
-}
-.project-body p{
-  font-size:14px;
-  max-width:540px;
-  opacity:.9;
-  margin-bottom:14px;
-}
-.project-tags{display:flex; flex-wrap:wrap; gap:8px;}
-.project-tag{
-  font-family:'JetBrains Mono', monospace;
-  font-size:11px;
-  padding:4px 10px;
-  border:1.5px solid var(--ink);
-  border-radius:999px;
-  letter-spacing:.08em;
-  transition:all .2s;
-}
-.project-arrow{
-  font-size:28px;
-  transition:transform .3s;
-}
-
-/* Coming-soon badge */
-.badge-soon{
-  display:inline-flex; align-items:center; gap:6px;
-  font-family:'JetBrains Mono', monospace;
-  font-size:10px;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  padding:5px 14px;
-  border-radius:999px;
-  background:var(--butter);
-  color:var(--ink);
-  border:1.5px solid var(--ink);
-  margin-left:12px;
-  vertical-align:middle;
-  animation:softPulse 2.5s ease-in-out infinite;
-}
-.badge-soon .soon-dot{
-  width:6px; height:6px;
-  border-radius:50%;
-  background:var(--ember);
-  animation:blink 1.4s infinite;
-}
-@keyframes softPulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.5);}
-  50%{box-shadow:0 0 0 8px rgba(255,209,102,0);}
-}
-@keyframes blink{
-  0%,100%{opacity:1;}
-  50%{opacity:.3;}
-}
-
-@media (max-width:720px){
-  .project{grid-template-columns: 40px 1fr; gap:16px; padding:26px 4px;}
-  .project-arrow{display:none;}
-}
-
-/* ============ SKILLS ============ */
-.skills{background:var(--ink); color:var(--paper);}
-.skills .section-num{color:var(--butter);}
-.skills .section-title em{color:var(--butter);}
-
-.skills-cloud{
-  display:flex; flex-wrap:wrap; gap:14px;
-  max-width:1100px;
-}
-.chip{
-  font-family:'JetBrains Mono', monospace;
-  font-size:15px;
-  padding:14px 22px;
-  border:2px solid var(--paper);
-  border-radius:999px;
-  background:transparent;
-  color:var(--paper);
-  cursor:default;
-  transition:all .25s;
-  display:inline-flex; align-items:center; gap:8px;
-}
-.chip .c-dot{width:8px; height:8px; border-radius:50%; background:var(--ember);}
-.chip:nth-child(3n) .c-dot{background:var(--butter);}
-.chip:nth-child(4n) .c-dot{background:var(--cobalt);}
-.chip:nth-child(5n) .c-dot{background:var(--rose);}
-.chip:hover{
-  background:var(--paper); color:var(--ink);
-  transform:translateY(-3px) rotate(-2deg);
-}
-
-.skills-aside{
-  margin-top:50px;
-  font-family:'Caveat', cursive;
-  font-size:26px;
-  color:var(--butter);
-  max-width:600px;
-  line-height:1.4;
-}
-.skills-aside::before{content:'// '; opacity:.5; font-family:'JetBrains Mono', monospace; font-size:18px;}
-
-/* ============ EXPERIENCE ============ */
-.exp-grid{
-  display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap:24px;
-}
-.exp-card{
-  border:2px solid var(--ink);
-  padding:28px 26px;
-  border-radius:18px;
-  background:var(--paper);
-  position:relative;
-  transition:transform .3s, box-shadow .3s;
-}
-.exp-card:nth-child(1){background:var(--butter); transform:rotate(-1deg);}
-.exp-card:nth-child(2){background:var(--rose); color:var(--paper); transform:rotate(1deg);}
-.exp-card:nth-child(3){background:var(--leaf); color:var(--paper);}
-.exp-card:nth-child(4){background:var(--cobalt); color:var(--paper); transform:rotate(-0.5deg);}
-.exp-card:nth-child(5){background:var(--ember); color:var(--paper); transform:rotate(0.75deg);}
-.exp-org a.exp-link{border-bottom:2px solid currentColor;}
-.exp-card:hover{transform:rotate(0) translateY(-6px); box-shadow:8px 8px 0 var(--ink);}
-
-.exp-role{
-  font-family:'Fraunces', serif;
-  font-weight:700;
-  font-size:1.5rem;
-  line-height:1.2;
-  margin-bottom:6px;
-}
-.exp-org{
-  font-family:'JetBrains Mono', monospace;
-  font-size:12px; letter-spacing:.1em;
-  text-transform:uppercase;
-  opacity:.8;
-  margin-bottom:18px;
-}
-.exp-desc{font-size:14px; line-height:1.5;}
-
-/* ---- Campus Ambassador tabs ---- */
-.ca-block{
-  margin-top:34px;
-  border:2px solid var(--ink);
-  border-radius:20px;
-  background:var(--paper);
-  box-shadow:8px 8px 0 var(--ink);
-  overflow:hidden;
-}
-.ca-head{
-  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
-  padding:22px 26px 0;
-}
-.ca-kicker{
-  font-family:'JetBrains Mono', monospace;
-  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--cobalt);
-  display:flex; align-items:center; gap:8px;
-}
-.ca-kicker::before{content:''; width:16px; height:2px; background:currentColor;}
-.ca-title{
-  font-family:'Fraunces', serif; font-weight:900;
-  font-size:clamp(1.4rem,3.2vw,2rem); line-height:1.1; letter-spacing:-.02em;
-  width:100%; margin-top:6px;
-}
-.ca-title em{font-style:italic; color:var(--ember);}
-
-.ca-tabs{
-  display:flex; flex-wrap:wrap; gap:10px;
-  padding:18px 26px 0;
-}
-.ca-tab{
-  font-family:'JetBrains Mono', monospace;
-  font-size:12.5px; letter-spacing:.06em;
-  padding:11px 20px;
-  border:2px solid var(--ink);
-  border-radius:999px;
-  background:var(--paper);
-  color:var(--ink);
-  cursor:pointer;
-  display:inline-flex; align-items:center; gap:9px;
-  transition:transform .2s, box-shadow .2s, background .2s, color .2s;
-}
-.ca-tab:hover{transform:translateY(-2px); box-shadow:4px 4px 0 var(--ink);}
-.ca-tab:focus-visible{outline:3px solid var(--cobalt); outline-offset:3px;}
-.ca-tab[aria-selected="true"]{
-  background:var(--ink); color:var(--paper);
-  box-shadow:4px 4px 0 var(--ember);
-}
-.ca-tab .ca-tab-dot{
-  width:8px; height:8px; border-radius:50%;
-  background:var(--ember); flex:none;
-}
-.ca-tab[aria-selected="true"] .ca-tab-dot{background:var(--butter);}
-
-.ca-panel{padding:26px;}
-.ca-panel[hidden]{display:none;}
-.ca-panel-in{animation:caFade .35s ease both;}
-@keyframes caFade{from{opacity:0; transform:translateY(10px);}to{opacity:1; transform:none;}}
-
-.ca-status{
-  display:inline-flex; align-items:center; gap:10px;
-  background:var(--ink); color:var(--paper);
-  padding:9px 16px; border-radius:999px;
-  font-size:11.5px; letter-spacing:.08em;
-  margin-bottom:16px;
-}
-.ca-status strong{color:var(--butter); font-weight:600;}
-.ca-status .soon-dot{
-  width:8px; height:8px; border-radius:50%; background:var(--leaf);
-  box-shadow:0 0 0 0 rgba(31,107,58,.6); animation:caPulse 2s infinite;
-}
-@keyframes caPulse{
-  0%{box-shadow:0 0 0 0 rgba(31,107,58,.6);}
-  70%{box-shadow:0 0 0 10px rgba(31,107,58,0);}
-  100%{box-shadow:0 0 0 0 rgba(31,107,58,0);}
-}
-.ca-lead{font-size:14.5px; line-height:1.75; max-width:720px; margin-bottom:18px;}
-.ca-lead .highlight{background:var(--butter); padding:2px 6px; border-radius:4px;}
-
-.ca-grid{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
-  gap:12px; margin-bottom:18px;
-}
-.ca-item{
-  border:2px solid var(--ink); border-radius:14px;
-  padding:16px 18px; background:var(--paper);
-  transition:transform .2s, box-shadow .2s;
-}
-.ca-item:hover{transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink);}
-.ca-item h5{font-family:'Fraunces',serif; font-weight:700; font-size:.95rem; margin-bottom:5px;}
-.ca-item p{font-size:12.5px; line-height:1.55; opacity:.8;}
-.ca-item.c-cobalt{border-left:5px solid var(--cobalt);}
-.ca-item.c-ember{border-left:5px solid var(--ember);}
-.ca-item.c-leaf{border-left:5px solid var(--leaf);}
-.ca-item.c-rose{border-left:5px solid var(--rose);}
-
-.ca-meta{display:flex; flex-wrap:wrap; gap:10px;}
-.ca-chip{
-  font-size:11.5px; letter-spacing:.05em;
-  padding:7px 14px; border:2px solid var(--ink); border-radius:999px;
-  background:var(--paper);
-}
-.ca-chip.is-key{background:var(--butter);}
-
-@media (max-width:680px){
-  .ca-block{box-shadow:5px 5px 0 var(--ink);}
-  .ca-head, .ca-tabs{padding-left:18px; padding-right:18px;}
-  .ca-panel{padding:20px 18px;}
-  .ca-tab{flex:1 1 auto; justify-content:center;}
-}
-
-/* ============ CONTACT ============ */
-.contact{
-  background:var(--ember);
-  color:var(--paper);
-  text-align:left;
-  padding:140px 6vw;
-  position:relative;
-  overflow:hidden;
-}
-.contact::before{
-  content:'';
-  position:absolute; inset:0;
-  background-image:radial-gradient(circle at 15% 20%, rgba(255,209,102,.25), transparent 40%),
-                   radial-gradient(circle at 85% 80%, rgba(42,62,255,.2), transparent 40%);
-  pointer-events:none;
-}
-.contact-inner{position:relative; z-index:1;}
-
-.contact h2{
-  font-family:'Fraunces', serif;
-  font-weight:900;
-  font-size:clamp(2.8rem, 10vw, 9rem);
-  line-height:.9;
-  letter-spacing:-.04em;
-  margin-bottom:30px;
-}
-.contact h2 em{font-style:italic; color:var(--butter);}
-
-.contact-sub{
-  font-family:'Fraunces', serif;
-  font-size:clamp(1.1rem, 2vw, 1.5rem);
-  max-width:620px;
-  margin-bottom:50px;
-  line-height:1.5;
-}
-
-.contact-links{display:flex; flex-wrap:wrap; gap:16px;}
-.c-link{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:16px 26px;
-  background:var(--ink);
-  color:var(--paper);
-  border-radius:999px;
-  font-family:'JetBrains Mono', monospace;
-  font-size:14px;
-  letter-spacing:.05em;
-  border:2px solid var(--ink);
-  transition:all .25s;
-}
-.c-link:hover, .c-link:focus-visible{
-  background:var(--paper); color:var(--ink);
-  transform:translate(-3px,-3px);
-  box-shadow:5px 5px 0 var(--ink);
-  outline:none;
-}
-.c-link svg{width:18px; height:18px; flex-shrink:0;}
-
-/* ============ FOOTER ============ */
-footer{
-  padding:40px 6vw;
-  background:var(--ink);
-  color:var(--paper);
-  display:flex; justify-content:space-between;
-  font-family:'JetBrains Mono', monospace;
-  font-size:12px;
-  letter-spacing:.1em;
-  flex-wrap:wrap; gap:14px;
-}
-footer .heart{color:var(--ember); animation:beat 1.2s ease-in-out infinite; display:inline-block;}
-@keyframes beat{
-  0%,100%{transform:scale(1);}
-  50%{transform:scale(1.25);}
-}
-
-/* ============ REVEAL ON SCROLL ============ */
-.reveal{opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease;}
-.reveal.in{opacity:1; transform:translateY(0);}
-
-@keyframes fadeUp{
-  from{opacity:0; transform:translateY(30px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-/* ============ REDUCED MOTION ============ */
-@media (prefers-reduced-motion: reduce){
-  *, *::before, *::after{
-    animation-duration:0.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:0.01ms !important;
-  }
-  .reveal{opacity:1; transform:none;}
-  h1.name .word{opacity:1;}
-  .hero-kicker, .tagline, .meta-row, .scroll-hint{opacity:1;}
-}
-
-/* ============ PROJECT POPUP ============ */
-.pm-overlay{position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(27,23,20,.6); backdrop-filter:blur(4px);}
-.pm-overlay.open{display:flex; animation:pmFade .2s ease;}
-.pm-card{position:relative; width:min(520px,100%); background:var(--paper); color:var(--ink); border:2px solid var(--ink); border-radius:18px; padding:32px 28px 28px; box-shadow:8px 8px 0 var(--ember); animation:pmPop .25s ease;}
-.pm-card h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-.02em; font-size:clamp(28px,5vw,38px); line-height:1.1; margin:0 0 12px;}
-.pm-card p{margin:0 0 18px; line-height:1.6; color:var(--ink-soft);}
-.pm-founder[hidden]{display:none;}
-.pm-founder{display:flex; align-items:center; gap:12px; margin:0 0 18px; padding:12px 14px; border:2px solid var(--ink); border-radius:12px; background:var(--paper-deep);}
-.pm-founder .pm-av{flex:none; width:38px; height:38px; border-radius:50%; background:var(--ink); color:var(--paper); display:grid; place-items:center; font-weight:600; font-size:14px;}
-.pm-founder small{display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);}
-.pm-founder b{display:block; font-size:16px;}
-.pm-tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
-.pm-actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center;}
-.pm-visit{display:inline-block; background:var(--ink); color:var(--paper); padding:12px 20px; border-radius:999px; text-decoration:none; font-weight:600;}
-.pm-visit:hover{background:var(--ember);}
-.pm-soon{font-size:14px; color:var(--ink-soft); font-style:italic;}
-.pm-close{position:absolute; top:12px; right:14px; width:36px; height:36px; border:2px solid var(--ink); border-radius:50%; background:transparent; color:var(--ink); font-size:20px; line-height:1; cursor:pointer;}
-.pm-close:hover{background:var(--ink); color:var(--paper);}
-@keyframes pmFade{from{opacity:0}to{opacity:1}}
-@keyframes pmPop{from{opacity:0; transform:translateY(16px) scale(.97)}to{opacity:1; transform:none}}
-@media (prefers-reduced-motion:reduce){.pm-overlay.open,.pm-card{animation:none;}}
-</style>
-<!-- Surreal theme (dreamlike skin) -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="surreal.css">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cinema.css">
 </head>
 
 <body>
-
 <a class="skip-link" href="#about">Skip to content</a>
-<div class="blob" id="blob"></div>
 
-<!-- ============ NAV ============ -->
-<nav aria-label="Primary navigation">
-  <a href="#about">about</a>
-  <a href="#projects">work</a>
-  <a href="#skills">skills</a>
-  <a href="#experience">exp</a>
-  <a href="#contact">say hi</a>
-  <a class="nav-resume" href="Ajmal_Hussain_KM_Resume.pdf" target="_blank" rel="noopener">résumé ↓</a>
-</nav>
+<!-- ======== THE WORLD (drawn live by cinema.js) ======== -->
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="fx fx-vignette" aria-hidden="true"></div>
+<div class="fx fx-scan" aria-hidden="true"></div>
+<div class="fx fx-grain" aria-hidden="true"></div>
 
-<!-- ============ HERO ============ -->
-<header class="hero" id="hero">
-  <!-- dream props (decorative) -->
-  <div class="dream" aria-hidden="true">
-    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
-    <span class="moon"></span>
-    <svg class="watcher" viewBox="0 0 120 64">
-      <path d="M4 32 Q60 -14 116 32 Q60 78 4 32Z" fill="#fffaf1" stroke="#1b1d3a" stroke-width="2.5"/>
-      <g class="pupil" id="pupil">
-        <circle cx="60" cy="32" r="17" fill="#3b4fa0"/>
-        <circle cx="60" cy="32" r="8" fill="#141a3a"/>
-        <circle cx="54" cy="26" r="4" fill="#fff"/>
-      </g>
-      <path d="M14 22 L8 12 M30 12 L27 2 M48 6 L47 -4 M72 6 L73 -4 M90 12 L93 2 M106 22 L112 12" stroke="#1b1d3a" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <svg class="ladder" viewBox="0 0 60 220">
-      <g stroke="#1b1d3a" stroke-width="3" stroke-linecap="round">
-        <line x1="12" y1="0" x2="8" y2="220"/><line x1="48" y1="0" x2="52" y2="220"/>
-        <line x1="11" y1="20" x2="49" y2="20"/><line x1="11" y1="56" x2="49" y2="56"/>
-        <line x1="10" y1="92" x2="50" y2="92"/><line x1="10" y1="128" x2="50" y2="128"/>
-        <line x1="9" y1="164" x2="51" y2="164"/><line x1="9" y1="200" x2="51" y2="200"/>
-      </g>
-    </svg>
-  </div>
-  <div class="hero-kicker">
-    <span class="dot"></span>
-    <span>Thrissur, Kerala &nbsp;·&nbsp; Open to build stuff</span>
-  </div>
+<!-- opening: black screen, title, iris-in -->
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro-line" id="introLine">AJMAL HUSSAIN PRESENTS</p>
+  <p class="intro-skip">press any key to skip</p>
+</div>
 
-  <h1 class="name">
-    <span class="word in-air">Ajmal</span>
-    <span class="word accent in-air">Hussain</span>
-  </h1>
-
-  <p class="tagline">
-    Software developer who'd rather <em>ship</em> than talk about shipping —
-    building <em>agentic AI</em>, tinkering with <em>IoT &amp; embedded</em> things,
-    and running communities that turn curious kids into makers.
-  </p>
-
-  <div class="meta-row">
-    <span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M12 2 L14 9 L22 9 L15 14 L17 22 L12 17 L7 22 L9 14 L2 9 L10 9 Z"/>
-      </svg>
-      IEEE MDC — CEK
-    </span>
-    <span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="2"/>
-        <path d="M7 8h10M7 12h10M7 16h6"/>
-      </svg>
-      PM Vikas IoT Assistant Intern
-    </span>
-    <span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="M12 3v18M3 12h18"/>
-      </svg>
-      C · Python · Java
-    </span>
-  </div>
-
-  <!-- 3D portrait: drop your photo in as photo.jpg (portrait, ~4:5) -->
-  <figure class="hero-photo" id="heroPhoto">
-    <div class="hp-stage" id="hpStage">
-      <div class="hp-layer hp-back" aria-hidden="true"></div>
-      <div class="hp-layer hp-frame" aria-hidden="true"></div>
-      <div class="hp-card">
-        <img src="photo.jpg" alt="Portrait of Ajmal Hussain" width="800" height="1000"
-             onerror="this.closest('.hero-photo').classList.add('no-photo'); this.remove();">
-        <span class="hp-fallback" aria-hidden="true">AH</span>
-      </div>
-    </div>
-    <figcaption>« Ceci n’est pas une photo. »</figcaption>
-  </figure>
-
-  <div class="scroll-hint" aria-hidden="true">
-    scroll if you're curious
-    <span class="arrow"></span>
+<!-- ======== LETTERBOX: top bar ======== -->
+<header class="bar bar-top">
+  <a class="logo" href="#title" aria-label="Back to the opening scene">AH<span>_</span></a>
+  <nav class="chapters" aria-label="Scenes">
+    <a href="#title"><b>01</b><span>Opening</span></a>
+    <a href="#about"><b>02</b><span>Builder</span></a>
+    <a href="#projects"><b>03</b><span>Works</span></a>
+    <a href="#skills"><b>04</b><span>Toolkit</span></a>
+    <a href="#experience"><b>05</b><span>Quests</span></a>
+    <a href="#contact"><b>06</b><span>Save</span></a>
+  </nav>
+  <div class="bar-actions">
+    <button class="btn-sound" id="soundBtn" type="button" aria-pressed="false" title="Toggle soundtrack">♪ <span>OFF</span></button>
+    <a class="btn-resume" href="Ajmal_Hussain_KM_Resume.pdf" target="_blank" rel="noopener">RESUME ↓</a>
   </div>
 </header>
 
-<!-- ============ ABOUT ============ -->
-<section class="about melt" id="about">
-  <div class="section-head reveal">
-    <span class="section-num">01 / ABOUT</span>
-    <h2 class="section-title">A builder from <em>Thrissur.</em></h2>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>
-        I'm Ajmal — a software developer who got hooked on computers the way most people get hooked on a good book.
-        Somewhere between debugging my first <span class="highlight">C program</span> and watching a motor spin
-        because of code I wrote, I realized this was it.
-      </p>
-      <p>
-        These days I spend my time building <span class="highlight">agentic AI systems</span>, hacking on
-        IoT &amp; embedded hardware, and co-founding <strong>Nexr</strong> — where I lead creative direction and product design.
-        On the side, I'm bringing <strong>Atom Innovations</strong> and <strong>Atom Skill Academy</strong> to life, both <strong>on the way</strong> with solid roadmaps and real traction.
-        The best way to learn is to teach, and the second best way is to build the thing you wish existed.
-      </p>
-      <p>
-        I serve as <strong>Membership Development Coordinator</strong> at the <strong>IEEE Student Branch, College of Engineering Kidangoor</strong>, intern as an IoT Assistant for the <strong>PM Vikas</strong> programme, and serve as <strong>Director &amp; Social Media Head</strong> at <strong>Noon Academy</strong>. I love mentoring students through their first projects, and believe that
-        the best portfolios are the ones you can <em>plug in and use</em>. I'm passionate about making tech accessible and building communities where curious people can learn and build together.
-      </p>
-    </div>
-
-    <div class="about-facts reveal">
-      <div class="fact-card">
-        <div class="fact-label">Based in</div>
-        <div class="fact-value">Thrissur, Kerala 🌴</div>
-      </div>
-      <div class="fact-card">
-        <div class="fact-label">Currently building</div>
-        <div class="fact-value">Nexr · Agentic AI · IoT</div>
-      </div>
-      <div class="fact-card">
-        <div class="fact-label">Best described as</div>
-        <div class="fact-value">"The person who breaks it first, then fixes it."</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section class="melt" id="projects">
-  <div class="section-head reveal">
-    <span class="section-num">02 / PROJECTS</span>
-    <h2 class="section-title">Things I've <em>actually shipped.</em></h2>
-  </div>
-
-  <div class="projects-list reveal">
-
-    <a class="project" href="ieee-volunteer-connect.html" id="project-ieee">
-      <span class="project-num">01</span>
-      <div class="project-body">
-        <h3>IEEE Volunteer Connect</h3>
-        <p>A platform that helps IEEE volunteers find, track, and coordinate community work — so nobody reinvents the form every time.</p>
-        <div class="project-tags">
-          <span class="project-tag">Community</span>
-          <span class="project-tag">Web App</span>
-          <span class="project-tag">IEEE</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="nexr.html" id="project-nexr">
-      <span class="project-num">02</span>
-      <div class="project-body">
-        <h3>Nexr</h3>
-        <p>Co-founder &amp; Creative Lead — shaping the vision, identity, and product experience of a young venture building thoughtful digital tools.</p>
-        <div class="project-tags">
-          <span class="project-tag">Co-founder</span>
-          <span class="project-tag">Creative Lead</span>
-          <span class="project-tag">Product</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="pm-vikas.html" id="project-pmvikas">
-      <span class="project-num">03</span>
-      <div class="project-body">
-        <h3>PM Vikas</h3>
-        <p>Interning as an IoT Assistant for the Pradhan Mantri Vikas programme — working on connected systems and embedded hardware solutions.</p>
-        <div class="project-tags">
-          <span class="project-tag">Internship</span>
-          <span class="project-tag">Community</span>
-          <span class="project-tag">Govt. Initiative</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="atom-innovations.html" id="project-atom">
-      <span class="project-num">04</span>
-      <div class="project-body">
-        <h3>Atom Innovations <span class="badge-soon"><span class="soon-dot"></span>On the way</span></h3>
-        <p>A studio for building hardware + software products around IoT, robotics, and embedded systems. Part R&amp;D lab, part sandbox — launching soon.</p>
-        <div class="project-tags">
-          <span class="project-tag">IoT</span>
-          <span class="project-tag">Embedded</span>
-          <span class="project-tag">Hardware</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="atom-skill-academy.html" id="project-academy">
-      <span class="project-num">05</span>
-      <div class="project-body">
-        <h3>Atom Skill Academy <span class="badge-soon"><span class="soon-dot"></span>On the way</span></h3>
-        <p>A learning space where students pick up programming, robotics, and real-world project skills — not just lecture notes. Coming soon.</p>
-        <div class="project-tags">
-          <span class="project-tag">EdTech</span>
-          <span class="project-tag">Teaching</span>
-          <span class="project-tag">Robotics</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="#" id="project-ai" onclick="return false;">
-      <span class="project-num">06</span>
-      <div class="project-body">
-        <h3>Agentic AI Experiments</h3>
-        <p>Playing with LLM agents that can reason, plan, and use tools — turning chatbots into actual assistants that get things done.</p>
-        <div class="project-tags">
-          <span class="project-tag">AI</span>
-          <span class="project-tag">LLMs</span>
-          <span class="project-tag">Python</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="noon-academy.html" id="project-noon">
-      <span class="project-num">07</span>
-      <div class="project-body">
-        <h3>Noon Academy</h3>
-        <p>Director &amp; Social Media Head — setting direction, planning content, growing engagement, and keeping the brand voice consistent across platforms.</p>
-        <div class="project-tags">
-          <span class="project-tag">Director</span>
-          <span class="project-tag">Social Media</span>
-          <span class="project-tag">Leadership</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="#" id="project-argus" data-modal data-title="Argus" data-url="" data-about="An AI-powered investigation system built for cybersecurity teams, helping analysts dig through incidents and connect the dots faster. Currently in development.">
-      <span class="project-num">08</span>
-      <div class="project-body">
-        <h3>Argus</h3>
-        <p>An AI-powered investigation system built for cybersecurity teams — helping analysts dig through incidents faster.</p>
-        <div class="project-tags">
-          <span class="project-tag">AI</span>
-          <span class="project-tag">Cybersecurity</span>
-          <span class="project-tag">Investigation</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="https://fund-easy.vercel.app/" id="project-fundeasy" data-modal data-founder="Ajmal Hussain" data-founder-role="Founder &amp; CMO" data-title="FundEasy" data-url="https://fund-easy.vercel.app/" data-about="A web app built to make funding simple and accessible. Live on Vercel — open it up and try it.">
-      <span class="project-num">09</span>
-      <div class="project-body">
-        <h3>FundEasy</h3>
-        <p>A web app built to make funding simple and accessible. Live and ready to try.</p>
-        <div class="project-tags">
-          <span class="project-tag">Web App</span>
-          <span class="project-tag">Live</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="https://xerox-lake.vercel.app/" id="project-xerox" data-modal data-title="Xerox" data-url="https://xerox-lake.vercel.app/" data-about="A web project deployed live on Vercel. Open it up and take a look.">
-      <span class="project-num">10</span>
-      <div class="project-body">
-        <h3>Xerox</h3>
-        <p>A web project deployed live on Vercel. Open it up and take a look.</p>
-        <div class="project-tags">
-          <span class="project-tag">Web App</span>
-          <span class="project-tag">Live</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-    <a class="project" href="https://staiway.pages.dev/" id="project-stairway" data-modal data-title="Stairway" data-url="https://staiway.pages.dev/" data-about="A web project deployed live on Cloudflare Pages. Open it up and take a look.">
-      <span class="project-num">11</span>
-      <div class="project-body">
-        <h3>Stairway</h3>
-        <p>A web project deployed live on Cloudflare Pages. Open it up and take a look.</p>
-        <div class="project-tags">
-          <span class="project-tag">Web App</span>
-          <span class="project-tag">Live</span>
-        </div>
-      </div>
-      <span class="project-arrow">↗</span>
-    </a>
-
-  </div>
-</section>
-
-<!-- ============ SKILLS ============ -->
-<section class="skills melt" id="skills">
-  <div class="section-head reveal">
-    <span class="section-num">03 / TOOLKIT</span>
-    <h2 class="section-title">Stuff I <em>know my way around.</em></h2>
-  </div>
-
-  <div class="skills-cloud reveal">
-    <span class="chip"><span class="c-dot"></span>C</span>
-    <span class="chip"><span class="c-dot"></span>Python</span>
-    <span class="chip"><span class="c-dot"></span>Java</span>
-    <span class="chip"><span class="c-dot"></span>Agentic AI</span>
-    <span class="chip"><span class="c-dot"></span>LLMs</span>
-    <span class="chip"><span class="c-dot"></span>IoT</span>
-    <span class="chip"><span class="c-dot"></span>Robotics</span>
-    <span class="chip"><span class="c-dot"></span>Embedded Systems</span>
-    <span class="chip"><span class="c-dot"></span>Microcontrollers</span>
-    <span class="chip"><span class="c-dot"></span>Sensors &amp; Actuators</span>
-    <span class="chip"><span class="c-dot"></span>Problem Solving</span>
-    <span class="chip"><span class="c-dot"></span>Mentoring</span>
-    <span class="chip"><span class="c-dot"></span>Community Building</span>
-  </div>
-
-  <p class="skills-aside reveal">
-    and a healthy habit of reading docs at 2am.
-  </p>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<section class="melt" id="experience">
-  <div class="section-head reveal">
-    <span class="section-num">04 / EXPERIENCE</span>
-    <h2 class="section-title">Where I've <em>put in the hours.</em></h2>
-  </div>
-
-  <div class="exp-grid reveal">
-    <div class="exp-card" id="exp-nexr">
-      <div class="exp-role">Co-founder &amp; Creative Lead</div>
-      <div class="exp-org"><a class="exp-link" href="https://nexr-one.vercel.app/" target="_blank" rel="noopener noreferrer">Nexr ↗</a></div>
-      <p class="exp-desc">
-        Shaping the brand, product vision, and visual language of Nexr — turning early ideas into a coherent, shippable experience.
-      </p>
-    </div>
-
-    <div class="exp-card" id="exp-fundeasy">
-      <div class="exp-role">Founder &amp; CMO</div>
-      <div class="exp-org"><a class="exp-link" href="https://fund-easy.vercel.app/" target="_blank" rel="noopener noreferrer">FundEasy ↗</a></div>
-      <p class="exp-desc">
-        Founded FundEasy, a web app built to make funding simple and accessible, and lead its marketing and brand as CMO.
-      </p>
-    </div>
-
-    <div class="exp-card" id="exp-atom">
-      <div class="exp-role">Founder <span class="badge-soon" style="font-size:9px;"><span class="soon-dot"></span>On the way</span></div>
-      <div class="exp-org">Atom Innovations</div>
-      <p class="exp-desc">
-        Building a studio for IoT, robotics, and embedded products. From napkin sketch to working prototype — launching soon.
-      </p>
-    </div>
-
-    <div class="exp-card" id="exp-academy">
-      <div class="exp-role">Founder &amp; Instructor <span class="badge-soon" style="font-size:9px;"><span class="soon-dot"></span>On the way</span></div>
-      <div class="exp-org">Atom Skill Academy</div>
-      <p class="exp-desc">
-        Preparing a space to teach students how to code, build, and think like engineers. Programming, electronics, and the art of not giving up.
-      </p>
-    </div>
-
-    <div class="exp-card" id="exp-ieee">
-      <div class="exp-role">Membership Development Coordinator (MDC)</div>
-      <div class="exp-org">IEEE Student Branch — College of Engineering Kidangoor</div>
-      <p class="exp-desc">
-        Driving membership growth and engagement at the branch — onboarding new members, organizing events, and helping peers get started, because tech is more fun when it's shared.
-      </p>
-    </div>
-
-    <div class="exp-card" id="exp-pmvikas">
-      <div class="exp-role">IoT Assistant Intern</div>
-      <div class="exp-org">PM Vikas</div>
-      <p class="exp-desc">
-        Working as an IoT Assistant for the Pradhan Mantri Vikas programme — building and managing connected embedded systems and hardware prototypes.
-      </p>
-    </div>
-
-    <div class="exp-card" id="exp-noon">
-      <div class="exp-role">Director &amp; Social Media Head</div>
-      <div class="exp-org">Noon Academy</div>
-      <p class="exp-desc">
-        Leading Noon Academy as Director and heading its social media — setting direction, planning content, growing engagement, and keeping the brand voice consistent across platforms.
-      </p>
-    </div>
-  </div>
-
-  <!-- ---- Campus Ambassador (tabbed) ---- -->
-  <div class="ca-block reveal" id="campus-ambassador">
-    <div class="ca-head">
-      <span class="ca-kicker">Campus Ambassador</span>
-      <h3 class="ca-title">Flying the <em>IEEE flag</em> on campus.</h3>
-    </div>
-
-    <div class="ca-tabs" role="tablist" aria-label="Campus Ambassador roles">
-      <button class="ca-tab" type="button" role="tab" id="tab-ieeeday"
-              aria-controls="panel-ieeeday" aria-selected="true">
-        <span class="ca-tab-dot"></span>IEEE Day
-      </button>
-      <button class="ca-tab" type="button" role="tab" id="tab-xtreme"
-              aria-controls="panel-xtreme" aria-selected="false" tabindex="-1">
-        <span class="ca-tab-dot"></span>IEEEXtreme 20.0
-      </button>
-    </div>
-
-    <!-- IEEE Day -->
-    <div class="ca-panel ca-panel-in" role="tabpanel" id="panel-ieeeday" aria-labelledby="tab-ieeeday" tabindex="0">
-      <div class="ca-status">
-        <span class="soon-dot"></span>
-        <span><strong>Campus Ambassador</strong> &nbsp;·&nbsp; IEEE Day 2026 — 6 October</span>
-      </div>
-      <p class="ca-lead">
-        IEEE Day marks the first time, back in <span class="highlight">1884</span>, that engineers worldwide gathered to share their technical ideas. As Campus Ambassador, my job is to bring that celebration to my campus — promoting IEEE Day locally, getting members excited enough to run their own events, and using the day as an open door for students who have never heard what IEEE actually does.
-      </p>
-      <div class="ca-grid">
-        <div class="ca-item c-cobalt">
-          <h5>📣 Spread the word</h5>
-          <p>Promote IEEE Day across the student branch and the wider campus so the date actually lands on people's radar.</p>
-        </div>
-        <div class="ca-item c-ember">
-          <h5>🎉 Spark events</h5>
-          <p>Nudge members and groups to organise their own IEEE Day activities, and help shape the ideas into something runnable.</p>
-        </div>
-        <div class="ca-item c-leaf">
-          <h5>🤝 Grow the branch</h5>
-          <p>Share what membership actually gets you — and turn the day's momentum into new members.</p>
-        </div>
-        <div class="ca-item c-rose">
-          <h5>🌍 Global team</h5>
-          <p>Volunteer alongside ambassadors from other sections and regions, coordinating a campaign that runs worldwide.</p>
-        </div>
-      </div>
-      <div class="ca-meta">
-        <span class="ca-chip is-key">6 October 2026</span>
-        <span class="ca-chip">Outreach</span>
-        <span class="ca-chip">Event Promotion</span>
-        <span class="ca-chip">Membership</span>
-      </div>
-    </div>
-
-    <!-- IEEEXtreme 20.0 -->
-    <div class="ca-panel" role="tabpanel" id="panel-xtreme" aria-labelledby="tab-xtreme" tabindex="0" hidden>
-      <div class="ca-status">
-        <span class="soon-dot"></span>
-        <span><strong>Campus Ambassador</strong> &nbsp;·&nbsp; IEEEXtreme 20.0 — 31 October 2026</span>
-      </div>
-      <p class="ca-lead">
-        IEEEXtreme is a <span class="highlight">24-hour global programming competition</span> where teams of IEEE student members go head-to-head against thousands of others to solve a set of algorithmic problems. As Campus Ambassador for the 20th edition, I'm the on-campus point of contact — rallying teams, helping them get set up and proctored, and making sure nobody misses out because they didn't know how it works.
-      </p>
-      <div class="ca-grid">
-        <div class="ca-item c-ember">
-          <h5>🧑‍💻 Build the teams</h5>
-          <p>Reach out across the branch and campus to get students registered and grouped into competing teams.</p>
-        </div>
-        <div class="ca-item c-cobalt">
-          <h5>🎓 Prep &amp; train</h5>
-          <p>Help run seminars, pre-workshops, and practice sessions so teams show up ready instead of guessing.</p>
-        </div>
-        <div class="ca-item c-leaf">
-          <h5>🏟️ Sort the logistics</h5>
-          <p>Support the student branch in hosting the competition — venue, proctor, and setup for a full 24-hour run.</p>
-        </div>
-        <div class="ca-item c-rose">
-          <h5>🧭 Be the guide</h5>
-          <p>Answer the questions — rules, eligibility, platform — for anyone who needs a hand getting to the start line.</p>
-        </div>
-      </div>
-      <div class="ca-meta">
-        <span class="ca-chip is-key">24-hour contest</span>
-        <span class="ca-chip">31 October 2026</span>
-        <span class="ca-chip">Competitive Programming</span>
-        <span class="ca-chip">Team Building</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <div class="section-num reveal" style="color:var(--butter); margin-bottom:20px; display:block;">05 / GET IN TOUCH</div>
-    <h2 class="reveal">Let's build <em>something weird.</em></h2>
-    <p class="contact-sub reveal">
-      Got a project idea, a collaboration, or just want to nerd out about agentic AI and microcontrollers?
-      My inbox and DMs are open.
-    </p>
-    <div class="contact-links reveal">
-      <a class="c-link" id="link-twitter" href="https://x.com/AjmalHu31832172" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        @AjmalHu31832172
-      </a>
-      <a class="c-link" id="link-linkedin" href="https://www.linkedin.com/in/ajmal-hussain-29b73b270" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.339 18.337V9.925H5.54v8.412h2.8zM6.94 8.76a1.62 1.62 0 1 0 0-3.24 1.62 1.62 0 0 0 0 3.24zm11.4 9.577v-4.614c0-2.445-1.32-3.58-3.08-3.58-1.424 0-2.06.784-2.414 1.336v-1.144h-2.68c.036.76 0 8.412 0 8.412h2.68v-4.7c0-.24.016-.48.088-.653.192-.48.632-.978 1.368-.978.966 0 1.352.736 1.352 1.814v4.516h2.687z"/></svg>
-        LinkedIn
-      </a>
-      <a class="c-link" id="link-email" href="mailto:hello@example.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        Email me
-      </a>
-      <a class="c-link" id="link-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.94 3.2 9.13 7.64 10.6.56.1.76-.24.76-.54v-2.07c-3.1.67-3.76-1.33-3.76-1.33-.51-1.3-1.24-1.64-1.24-1.64-1.01-.7.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.6 1.2 3.24.92.1-.72.39-1.2.71-1.48-2.48-.28-5.08-1.24-5.08-5.5 0-1.22.43-2.22 1.15-3-.12-.28-.5-1.42.1-2.96 0 0 .94-.3 3.08 1.14.89-.25 1.85-.37 2.8-.38.95.01 1.91.13 2.8.38 2.14-1.44 3.08-1.14 3.08-1.14.6 1.54.22 2.68.1 2.96.72.78 1.15 1.78 1.15 3 0 4.28-2.6 5.22-5.08 5.5.4.34.76 1.02.76 2.07v3.06c0 .3.2.64.77.54 4.44-1.48 7.63-5.66 7.63-10.6C23.25 5.48 18.27.5 12 .5z"/></svg>
-        GitHub
-      </a>
-      <a class="c-link" id="link-resume" href="Ajmal_Hussain_KM_Resume.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-        Download résumé
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <span>&copy; 2026 — Ajmal Hussain</span>
-  <span>built with <span class="heart">♥</span> in Thrissur</span>
-  <span>v3.0 — always tinkering</span>
+<!-- ======== LETTERBOX: bottom HUD ======== -->
+<footer class="bar bar-bottom" aria-hidden="true">
+  <span class="hud-scene" id="sceneLabel">SCENE 01 · OPENING</span>
+  <div class="reel"><i id="reelFill"></i></div>
+  <span class="hud-clock" id="clock">05:30 AM</span>
 </footer>
 
-<!-- ============ SCRIPTS ============ -->
-<script>
-// ============ CURSOR BLOB ============
-(function(){
-  const blob = document.getElementById('blob');
-  if (!blob) return;
-  let bx = 0, by = 0, mx = 0, my = 0;
+<main>
 
-  window.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; }, {passive:true});
+<!-- ================= SCENE 01 · OPENING ================= -->
+<section class="scene" id="title" data-name="OPENING">
+  <p class="kicker">A PIXEL FILM IN SIX SCENES</p>
+  <h1 class="title"><span>AJMAL</span><span>HUSSAIN</span></h1>
+  <p class="subtitle" data-type="Builder · Tinkerer · Coordinator — Thrissur, Kerala">Builder · Tinkerer · Coordinator — Thrissur, Kerala</p>
+  <p class="tagline">Software developer who'd rather <em>ship</em> than talk about shipping — building <em>agentic AI</em>, tinkering with <em>IoT &amp; embedded</em> things, and running communities that turn curious kids into makers.</p>
+  <p class="press">▼ SCROLL TO BEGIN</p>
+</section>
 
-  function loop(){
-    bx += (mx - bx) * 0.15;
-    by += (my - by) * 0.15;
-    blob.style.left = bx + 'px';
-    blob.style.top = by + 'px';
-    requestAnimationFrame(loop);
-  }
-  loop();
+<!-- ================= SCENE 02 · THE BUILDER ================= -->
+<section class="scene" id="about" data-name="THE BUILDER">
+  <p class="scene-tag">SCENE 02 · THE BUILDER</p>
+  <div class="panel dialog">
+    <figure class="portrait">
+      <canvas id="portrait" width="40" height="50" role="img" aria-label="Pixel portrait of Ajmal Hussain"></canvas>
+      <figcaption class="nametag">AJMAL</figcaption>
+    </figure>
+    <div class="dialog-body">
+      <h2>A builder from <em>Thrissur.</em></h2>
+      <p data-type="I'm Ajmal — a software developer who got hooked on computers the way most people get hooked on a good book.">I'm Ajmal — a software developer who got hooked on computers the way most people get hooked on a good book.</p>
+      <p>Somewhere between debugging my first <mark>C program</mark> and watching a motor spin because of code I wrote, I realized this was it. Today I'm an engineering student at the <strong>College of Engineering Kidangoor</strong> who'd rather ship than talk about shipping.</p>
+      <p>I spend my time building <mark>agentic AI systems</mark>, hacking on IoT &amp; embedded hardware, and co-founding <strong>Nexr</strong> — where I lead creative direction and product design. This summer I went through the <strong>PM Vikas IoT programme at IIIT Kottayam</strong>, shipping Arduino/IoT systems to GitHub and keeping a public journal of every class.</p>
+      <p>On the side I'm bringing <strong>Atom Innovations</strong> and <strong>Atom Skill Academy</strong> to life, serve as <strong>Membership Development Coordinator</strong> at the IEEE Student Branch, CEK, and as <strong>Director &amp; Social Media Head</strong> at <strong>Noon Academy</strong>. The best way to learn is to teach — and the second best way is to build the thing you wish existed.</p>
+      <p class="dialog-next" aria-hidden="true">▼</p>
+    </div>
+  </div>
 
-  // blob grows on interactive elements
-  document.querySelectorAll('a, button, .chip, .fact-card, .exp-card, .project').forEach(function(el){
-    el.addEventListener('mouseenter', function(){ blob.classList.add('big'); });
-    el.addEventListener('mouseleave', function(){ blob.classList.remove('big'); });
-  });
-})();
+  <div class="sheet">
+    <div class="panel sheet-card">
+      <p class="inv-head">CHARACTER SHEET</p>
+      <dl class="sheet-list">
+        <div><dt>CLASS</dt><dd>Builder · Tinkerer · Coordinator</dd></div>
+        <div><dt>BASE</dt><dd>Thrissur, Kerala, India</dd></div>
+        <div><dt>GUILD</dt><dd>IEEE Student Branch, CEK</dd></div>
+        <div><dt>MOTTO</dt><dd>"The person who breaks it first, then fixes it."</dd></div>
+      </dl>
+    </div>
+    <div class="panel sheet-card">
+      <p class="inv-head">TRAINING ARC</p>
+      <ol class="timeline">
+        <li><span>2025 – 2029</span><b>B.Tech (Engineering)</b><small>College of Engineering Kidangoor (CEK), Kerala</small></li>
+        <li><span>MAY – JUN 2026</span><b>PM Vikas IoT Programme</b><small>IIIT Kottayam · Electronics for IoT → Networking &amp; Cloud → Arduino Programming → Project-cum-Product Development</small></li>
+        <li><span>2025 – NOW</span><b>Co-founder, Nexr</b><small>Brand, product vision &amp; creative direction</small></li>
+      </ol>
+    </div>
+    <div class="panel sheet-card achievements">
+      <p class="inv-head">ACHIEVEMENTS UNLOCKED</p>
+      <ul class="trophies">
+        <li><b>12+</b><span>Arduino / IoT systems shipped to GitHub</span></li>
+        <li><b>18+</b><span>daily class journals published as a public learning log</span></li>
+        <li><b>4/4</b><span>phases of the PM Vikas IoT curriculum completed</span></li>
+        <li><b>1</b><span>live community platform for IEEE volunteers</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-// ============ 3D PORTRAIT TILT ============
-(function(){
-  var stage = document.getElementById('hpStage');
-  var hero = document.getElementById('hero');
-  if (!stage || !hero) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!window.matchMedia('(hover: hover)').matches) return;
-  var raf = null;
-  hero.addEventListener('mousemove', function(e){
-    if (raf) return;
-    raf = requestAnimationFrame(function(){
-      raf = null;
-      var r = stage.getBoundingClientRect();
-      var x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-      var y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-      stage.style.setProperty('--ry', (-14 + x * 22).toFixed(2) + 'deg');
-      stage.style.setProperty('--rx', (6 - y * 14).toFixed(2) + 'deg');
-    });
-  });
-  hero.addEventListener('mouseleave', function(){
-    stage.style.removeProperty('--ry');
-    stage.style.removeProperty('--rx');
-  });
-})();
+<!-- ================= SCENE 03 · THE WORKS ================= -->
+<section class="scene" id="projects" data-name="THE WORKS">
+  <p class="scene-tag">SCENE 03 · THE WORKS</p>
+  <h2 class="scene-title">Things I've <em>actually shipped.</em></h2>
+  <p class="scene-hint">SELECT A CARTRIDGE ▸</p>
 
-// ============ THE WATCHING EYE ============
-(function(){
-  var pupil = document.getElementById('pupil');
-  if (!pupil || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var eye = pupil.ownerSVGElement, raf = null;
-  window.addEventListener('mousemove', function(e){
-    if (raf) return;
-    raf = requestAnimationFrame(function(){
-      raf = null;
-      var r = eye.getBoundingClientRect();
-      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      var d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, d / 300);
-      pupil.style.transform = 'translate(' + (dx / d * 22 * k).toFixed(1) + 'px,' + (dy / d * 10 * k).toFixed(1) + 'px)';
-    });
-  }, {passive:true});
-})();
+  <div class="carts">
+    <a class="cart" href="ieee-volunteer-connect.html" id="project-ieee">
+      <canvas class="cart-screen" width="32" height="20" data-title="IEEE Volunteer Connect" aria-hidden="true"></canvas>
+      <span class="cart-num">01</span><span class="live">LIVE</span>
+      <h3>IEEE Volunteer Connect</h3>
+      <p>A platform that helps IEEE volunteers find, track, and coordinate community work — replacing ad-hoc spreadsheets with a single source of truth.</p>
+      <span class="tags"><i>Community</i><i>Web App</i><i>Firebase</i></span>
+    </a>
+    <a class="cart" href="nexr.html" id="project-nexr">
+      <canvas class="cart-screen" width="32" height="20" data-title="Nexr" aria-hidden="true"></canvas>
+      <span class="cart-num">02</span><span class="live">LIVE</span>
+      <h3>Nexr</h3>
+      <p>Co-founder &amp; Creative Lead — shaping the vision, identity, and product experience of a young venture building thoughtful digital tools.</p>
+      <span class="tags"><i>Co-founder</i><i>Creative Lead</i><i>Product</i></span>
+    </a>
+    <a class="cart" href="pm-vikas.html" id="project-pmvikas">
+      <canvas class="cart-screen" width="32" height="20" data-title="PM Vikas" aria-hidden="true"></canvas>
+      <span class="cart-num">03</span>
+      <h3>PM Vikas · IoT Journal</h3>
+      <p>IoT Assistant internship at IIIT Kottayam — a public, day-by-day learning journal plus the 20-project Arduino build challenge.</p>
+      <span class="tags"><i>Internship</i><i>IoT</i><i>Learning Log</i></span>
+    </a>
+    <a class="cart" href="atom-innovations.html" id="project-atom">
+      <canvas class="cart-screen" width="32" height="20" data-title="Atom Innovations" aria-hidden="true"></canvas>
+      <span class="cart-num">04</span><span class="soon">ON THE WAY</span>
+      <h3>Atom Innovations</h3>
+      <p>A studio for building hardware + software products around IoT, robotics, and embedded systems. Part R&amp;D lab, part sandbox — launching soon.</p>
+      <span class="tags"><i>IoT</i><i>Embedded</i><i>Hardware</i></span>
+    </a>
+    <a class="cart" href="atom-skill-academy.html" id="project-academy">
+      <canvas class="cart-screen" width="32" height="20" data-title="Atom Skill Academy" aria-hidden="true"></canvas>
+      <span class="cart-num">05</span><span class="soon">ON THE WAY</span>
+      <h3>Atom Skill Academy</h3>
+      <p>A learning space where students pick up programming, robotics, and real-world project skills — not just lecture notes. Coming soon.</p>
+      <span class="tags"><i>EdTech</i><i>Teaching</i><i>Robotics</i></span>
+    </a>
+    <a class="cart" href="#" id="project-ai" data-modal data-title="Agentic AI Experiments" data-url="" data-about="Playing with LLM agents that can reason, plan, and use tools — turning chatbots into actual assistants that get things done.">
+      <canvas class="cart-screen" width="32" height="20" data-title="Agentic AI" aria-hidden="true"></canvas>
+      <span class="cart-num">06</span>
+      <h3>Agentic AI Experiments</h3>
+      <p>Playing with LLM agents that can reason, plan, and use tools — turning chatbots into actual assistants that get things done.</p>
+      <span class="tags"><i>AI</i><i>LLMs</i><i>Python</i></span>
+    </a>
+    <a class="cart" href="noon-academy.html" id="project-noon">
+      <canvas class="cart-screen" width="32" height="20" data-title="Noon Academy" aria-hidden="true"></canvas>
+      <span class="cart-num">07</span>
+      <h3>Noon Academy</h3>
+      <p>Director &amp; Social Media Head — setting direction, planning content, growing engagement, and keeping the brand voice consistent across platforms.</p>
+      <span class="tags"><i>Director</i><i>Social Media</i><i>Leadership</i></span>
+    </a>
+    <a class="cart" href="#" id="project-argus" data-modal data-title="Argus" data-url="" data-about="An AI-powered investigation system built for cybersecurity teams, helping analysts dig through incidents and connect the dots faster. Currently in development.">
+      <canvas class="cart-screen" width="32" height="20" data-title="Argus" aria-hidden="true"></canvas>
+      <span class="cart-num">08</span>
+      <h3>Argus</h3>
+      <p>An AI-powered investigation system built for cybersecurity teams — helping analysts dig through incidents faster.</p>
+      <span class="tags"><i>AI</i><i>Cybersecurity</i><i>Investigation</i></span>
+    </a>
+    <a class="cart" href="https://fund-easy.vercel.app/" id="project-fundeasy" data-modal data-founder="Ajmal Hussain" data-founder-role="Founder &amp; CMO" data-title="FundEasy" data-url="https://fund-easy.vercel.app/" data-about="A web app built to make funding simple and accessible. Live on Vercel — open it up and try it.">
+      <canvas class="cart-screen" width="32" height="20" data-title="FundEasy" aria-hidden="true"></canvas>
+      <span class="cart-num">09</span><span class="live">LIVE</span>
+      <h3>FundEasy</h3>
+      <p>A web app built to make funding simple and accessible. Live and ready to try.</p>
+      <span class="tags"><i>Web App</i><i>Founder &amp; CMO</i></span>
+    </a>
+    <a class="cart" href="https://xerox-lake.vercel.app/" id="project-xerox" data-modal data-title="Xerox" data-url="https://xerox-lake.vercel.app/" data-about="A web project deployed live on Vercel. Open it up and take a look.">
+      <canvas class="cart-screen" width="32" height="20" data-title="Xerox" aria-hidden="true"></canvas>
+      <span class="cart-num">10</span><span class="live">LIVE</span>
+      <h3>Xerox</h3>
+      <p>A web project deployed live on Vercel. Open it up and take a look.</p>
+      <span class="tags"><i>Web App</i><i>Live</i></span>
+    </a>
+    <a class="cart" href="https://staiway.pages.dev/" id="project-stairway" data-modal data-title="Stairway" data-url="https://staiway.pages.dev/" data-about="A web project deployed live on Cloudflare Pages. Open it up and take a look.">
+      <canvas class="cart-screen" width="32" height="20" data-title="Stairway" aria-hidden="true"></canvas>
+      <span class="cart-num">11</span><span class="live">LIVE</span>
+      <h3>Stairway</h3>
+      <p>A web project deployed live on Cloudflare Pages. Open it up and take a look.</p>
+      <span class="tags"><i>Web App</i><i>Live</i></span>
+    </a>
+  </div>
 
-// ============ REVEAL ON SCROLL ============
-(function(){
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
+  <!-- hardware builds from the PM Vikas challenge -->
+  <div class="panel builds">
+    <p class="inv-head">FEATURED BUILDS <span>ARDUINO · IOT · AI</span></p>
+    <div class="build-grid">
+      <a class="build flagship" href="pm-vikas.html#tasks">
+        <span class="b-star">★ FLAGSHIP</span>
+        <h3>AI-Powered Smart Automation &amp; Monitoring Platform</h3>
+        <p>Fuses AI logic with embedded sensing — the system makes autonomous real-time decisions instead of just reacting to thresholds. Ships with full code and a detailed project report.</p>
+        <span class="tags"><i>Arduino Uno</i><i>C++</i><i>AI</i></span>
+      </a>
+      <a class="build" href="pm-vikas.html#tasks">
+        <h3>IoT Smart City Monitoring &amp; Management</h3>
+        <p>A centralized platform aggregating sensor data across urban infrastructure — a building block for connected smart cities.</p>
+        <span class="tags"><i>Arduino</i><i>C++</i><i>IoT</i></span>
+      </a>
+      <a class="build" href="pm-vikas.html#tasks">
+        <h3>Smart Health Monitoring &amp; Emergency Alert</h3>
+        <p>A wearable-style vitals tracker that fires an automatic SOS when readings cross safe thresholds — so help arrives faster.</p>
+        <span class="tags"><i>Arduino</i><i>C++</i><i>Wearables</i></span>
+      </a>
+      <a class="build" href="pm-vikas.html#tasks">
+        <h3>Smart Energy Monitoring &amp; Management</h3>
+        <p>Real-time measurement of electrical parameters to track and optimise household power usage.</p>
+        <span class="tags"><i>Arduino Uno</i><i>Power Electronics</i></span>
+      </a>
+      <a class="build" href="pm-vikas.html#tasks">
+        <h3>Temperature-Controlled Fan with LCD</h3>
+        <p>Closed-loop thermal management — analog temperature read, automatic fan switching, and a live 16×2 LCD readout.</p>
+        <span class="tags"><i>TMP36</i><i>DC Fan</i><i>16×2 LCD</i></span>
+      </a>
+      <a class="build more" href="pm-vikas.html#tasks">
+        <h3>+ more builds on GitHub</h3>
+        <p>Smart home security, smart parking gate, smart agriculture, water-level &amp; pump control, weather station, traffic-light controller and an industrial safety monitor.</p>
+        <span class="b-go">OPEN THE BUILD LOG &gt;</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-})();
+<!-- ================= SCENE 04 · THE TOOLKIT ================= -->
+<section class="scene" id="skills" data-name="THE TOOLKIT">
+  <p class="scene-tag">SCENE 04 · THE TOOLKIT</p>
+  <h2 class="scene-title">Stuff I <em>know my way around.</em></h2>
+  <div class="panel inventory">
+    <p class="inv-head">INVENTORY <span>EQUIPPED</span></p>
+    <div class="inv-groups">
+      <div class="inv-group" data-kind="code"><h3>Languages</h3><ul class="slots"><li>C</li><li>C++</li><li>Python</li><li>Java</li></ul></div>
+      <div class="inv-group" data-kind="ai"><h3>AI</h3><ul class="slots"><li>Agentic AI</li><li>LLM agents</li><li>Tool-use &amp; reasoning</li><li>Prompt engineering</li></ul></div>
+      <div class="inv-group" data-kind="hw"><h3>IoT &amp; Embedded</h3><ul class="slots"><li>Arduino Uno</li><li>GPIO · ADC · PWM</li><li>Interrupts</li><li>Sensors</li><li>Actuators</li><li>16×2 LCD</li></ul></div>
+      <div class="inv-group" data-kind="net"><h3>Protocols &amp; Networking</h3><ul class="slots"><li>TCP/IP · OSI</li><li>MQTT</li><li>HTTP / REST</li><li>CoAP</li><li>WebSocket</li><li>UART · SPI · I²C</li></ul></div>
+      <div class="inv-group" data-kind="cloud"><h3>Cloud &amp; DevOps</h3><ul class="slots"><li>AWS EC2 · S3</li><li>AWS IoT Core</li><li>Lambda · DynamoDB</li><li>Docker</li><li>Cisco Packet Tracer</li></ul></div>
+      <div class="inv-group" data-kind="logic"><h3>Digital Electronics</h3><ul class="slots"><li>Boolean algebra</li><li>K-maps</li><li>Sequential logic</li><li>State machines</li></ul></div>
+      <div class="inv-group" data-kind="tools"><h3>Tools</h3><ul class="slots"><li>Git &amp; GitHub</li><li>VS Code</li><li>Arduino IDE</li><li>Linux</li><li>VMs</li></ul></div>
+      <div class="inv-group" data-kind="mind"><h3>Craft</h3><ul class="slots"><li>Product design</li><li>Creative direction</li><li>Mentoring</li><li>Community building</li><li>Technical writing</li></ul></div>
+    </div>
+    <p class="inv-foot">+ a healthy habit of reading docs at 2am.</p>
+  </div>
+</section>
 
-// ============ CAMPUS AMBASSADOR TABS ============
-(function(){
-  var block = document.getElementById('campus-ambassador');
-  if (!block) return;
+<!-- ================= SCENE 05 · THE QUESTS ================= -->
+<section class="scene" id="experience" data-name="THE QUESTS">
+  <p class="scene-tag">SCENE 05 · THE QUESTS</p>
+  <h2 class="scene-title">Where I've <em>put in the hours.</em></h2>
+  <div class="panel questlog">
+    <p class="inv-head">QUEST LOG <span>MAIN QUESTS</span></p>
+    <ol class="quests">
+      <li><span class="q-state active">ACTIVE</span><p class="q-date">2025 – PRESENT</p><h3>Co-founder &amp; Creative Lead</h3><p class="q-org"><a href="https://nexr-one.vercel.app/" target="_blank" rel="noopener noreferrer">Nexr ↗</a></p><p>Shaping the brand identity, product vision, and visual language of Nexr — leading end-to-end creative direction and turning early ideas into a coherent, shippable experience.</p></li>
+      <li><span class="q-state active">ACTIVE</span><h3>Founder &amp; CMO</h3><p class="q-org"><a href="https://fund-easy.vercel.app/" target="_blank" rel="noopener noreferrer">FundEasy ↗</a></p><p>Founded FundEasy, a web app built to make funding simple and accessible, and lead its marketing and brand as CMO.</p></li>
+      <li><span class="q-state done">COMPLETED</span><p class="q-date">MAY – JUN 2026</p><h3>IoT Assistant Intern</h3><p class="q-org">PM Vikas Programme — IIIT Kottayam</p><p>Built and version-controlled Arduino/IoT systems on GitHub — energy monitoring, smart agriculture, traffic control, industrial safety, a smart-city aggregator, AI-driven automation and a wearable health alert. Covered network theory, digital electronics, embedded systems, cloud (AWS, Docker) and IoT protocols (MQTT, CoAP).</p></li>
+      <li><span class="q-state active">ACTIVE</span><p class="q-date">2025 – PRESENT</p><h3>Membership Development Coordinator</h3><p class="q-org">IEEE Student Branch — College of Engineering Kidangoor</p><p>Driving membership growth and engagement at the branch — onboarding new members, organizing technical events, and mentoring peers through their first projects. Shipped IEEE Volunteer Connect for the branch.</p></li>
+      <li><span class="q-state active">ACTIVE</span><h3>Director &amp; Social Media Head</h3><p class="q-org">Noon Academy</p><p>Leading Noon Academy as Director and heading its social media — setting direction, planning content calendars, growing engagement, and keeping the brand voice consistent across platforms.</p></li>
+      <li><span class="q-state soon">ON THE WAY</span><p class="q-date">LAUNCHING 2026</p><h3>Founder</h3><p class="q-org">Atom Innovations</p><p>Building a studio for IoT, robotics, and embedded products. From napkin sketch to working prototype — shippable hardware + software.</p></li>
+      <li><span class="q-state soon">ON THE WAY</span><p class="q-date">LAUNCHING 2026</p><h3>Founder &amp; Instructor</h3><p class="q-org">Atom Skill Academy</p><p>Preparing an EdTech space to teach students programming, electronics, and project-based engineering — and the art of not giving up.</p></li>
+    </ol>
+  </div>
 
-  var tabs = Array.prototype.slice.call(block.querySelectorAll('.ca-tab'));
+  <div class="panel questlog side">
+    <p class="inv-head">SIDE QUESTS <span>CAMPUS AMBASSADOR · IEEE</span></p>
+    <div class="side-grid">
+      <article>
+        <p class="q-date">6 OCTOBER 2026</p>
+        <h3>IEEE Day</h3>
+        <p>IEEE Day marks the first time, back in 1884, that engineers worldwide gathered to share their technical ideas. As Campus Ambassador I bring that celebration to campus — promoting the day, getting members to run their own events, and turning the momentum into new members, alongside ambassadors from other sections worldwide.</p>
+        <span class="tags"><i>Outreach</i><i>Event Promotion</i><i>Membership</i></span>
+      </article>
+      <article>
+        <p class="q-date">31 OCTOBER 2026</p>
+        <h3>IEEEXtreme 20.0</h3>
+        <p>A 24-hour global programming competition where teams of IEEE student members solve algorithmic problems against thousands of others. As Campus Ambassador I'm the on-campus point of contact — building teams, running prep sessions, sorting venue and proctoring, and guiding anyone to the start line.</p>
+        <span class="tags"><i>24-hour contest</i><i>Competitive Programming</i><i>Team Building</i></span>
+      </article>
+    </div>
+  </div>
+</section>
 
-  function select(tab, focus){
-    tabs.forEach(function(t){
-      var isActive = t === tab;
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
-      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      t.tabIndex = isActive ? 0 : -1;
-      if (!panel) return;
-      panel.hidden = !isActive;
-      panel.classList.remove('ca-panel-in');
-      if (isActive){
-        // restart the fade-in
-        void panel.offsetWidth;
-        panel.classList.add('ca-panel-in');
-      }
-    });
-    if (focus) tab.focus();
-  }
+<!-- ================= SCENE 06 · SAVE POINT ================= -->
+<section class="scene scene-save" id="contact" data-name="SAVE POINT">
+  <p class="scene-tag">SCENE 06 · SAVE POINT</p>
+  <h2 class="scene-title big">Let's build <em>something weird.</em></h2>
+  <p class="save-sub">Got a project idea, a collaboration, or just want to nerd out about agentic AI and microcontrollers? My inbox and DMs are open.</p>
+  <div class="panel menu">
+    <p class="inv-head">CONTINUE?</p>
+    <ul>
+      <li><a id="link-email" href="mailto:hello@example.com">Email me</a></li>
+      <li><a id="link-linkedin" href="https://www.linkedin.com/in/ajmal-hussain-29b73b270" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a id="link-twitter" href="https://x.com/AjmalHu31832172" target="_blank" rel="noopener noreferrer">X · @AjmalHu31832172</a></li>
+      <li><a id="link-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a id="link-resume" href="Ajmal_Hussain_KM_Resume.pdf" target="_blank" rel="noopener">Download résumé</a></li>
+    </ul>
+  </div>
+  <div class="credits">
+    <p>THE END<span>— or the start of something?</span></p>
+    <p>Written, directed &amp; built by Ajmal Hussain · Thrissur, Kerala · © 2026</p>
+  </div>
+</section>
 
-  tabs.forEach(function(tab, i){
-    tab.addEventListener('click', function(){ select(tab, false); });
-    tab.addEventListener('keydown', function(e){
-      var next = null;
-      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') next = tabs[0];
-      else if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (next){ e.preventDefault(); select(next, true); }
-    });
-  });
-})();
+</main>
 
-// ============ SMOOTH SCROLL POLYFILL for nav links ============
-document.querySelectorAll('nav a[href^="#"]').forEach(function(link){
-  link.addEventListener('click', function(e){
-    var target = document.querySelector(this.getAttribute('href'));
-    if(target){
-      e.preventDefault();
-      target.scrollIntoView({behavior:'smooth', block:'start'});
-    }
-  });
-});
-</script>
-
-
-<!-- ============ PROJECT POPUP ============ -->
+<!-- ======== PROJECT POPUP ======== -->
 <div class="pm-overlay" id="pmOverlay" aria-hidden="true">
-  <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <button class="pm-close" id="pmClose" aria-label="Close">&times;</button>
+  <div class="pm-card panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="pm-close" id="pmClose" aria-label="Close">✕</button>
+    <p class="inv-head">CARTRIDGE INFO</p>
     <h3 id="pmTitle"></h3>
     <p id="pmAbout"></p>
     <div class="pm-founder" id="pmFounder" hidden></div>
-    <div class="pm-tags" id="pmTags"></div>
+    <div class="tags" id="pmTags"></div>
     <div class="pm-actions" id="pmActions"></div>
   </div>
 </div>
-<script>
-(function(){
-  var ov=document.getElementById('pmOverlay'); if(!ov) return;
-  var last=null;
-  function open(a){
-    last=a;
-    document.getElementById('pmTitle').textContent=a.dataset.title;
-    document.getElementById('pmAbout').textContent=a.dataset.about;
-    var f=document.getElementById('pmFounder');
-    if(a.dataset.founder){
-      f.innerHTML=''; var av=document.createElement('span'); av.className='pm-av';
-      av.textContent=a.dataset.founder.split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0];}).join('');
-      var w=document.createElement('div'); var sm=document.createElement('small'); sm.textContent=a.dataset.founderRole||'Founder';
-      var b=document.createElement('b'); b.textContent=a.dataset.founder; w.appendChild(sm); w.appendChild(b);
-      f.appendChild(av); f.appendChild(w); f.hidden=false;
-    } else { f.hidden=true; }
-    var tags=document.getElementById('pmTags'); tags.innerHTML='';
-    a.querySelectorAll('.project-tag').forEach(function(t){var c=document.createElement('span'); c.className='project-tag'; c.textContent=t.textContent; tags.appendChild(c);});
-    var act=document.getElementById('pmActions'); act.innerHTML='';
-    if(a.dataset.url){
-      var l=document.createElement('a'); l.className='pm-visit'; l.href=a.dataset.url; l.target='_blank'; l.rel='noopener noreferrer'; l.textContent='Visit live site \u2197'; act.appendChild(l);
-    } else {
-      var n=document.createElement('span'); n.className='pm-soon'; n.textContent='No public link yet \u2014 on the way.'; act.appendChild(n);
-    }
-    ov.classList.add('open'); ov.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
-    document.getElementById('pmClose').focus();
-  }
-  function close(){ov.classList.remove('open'); ov.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(last) last.focus();}
-  document.querySelectorAll('a.project[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); open(a);});});
-  document.getElementById('pmClose').addEventListener('click',close);
-  ov.addEventListener('click',function(e){if(e.target===ov) close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open')) close();});
-})();
-</script>
+
+<script src="cinema.js"></script>
 </body>
 </html>

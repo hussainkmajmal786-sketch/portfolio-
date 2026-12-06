@@ -1,0 +1,131 @@
+/* =========================================================
+   CINEMA — pixel skin for the project pages
+   Loaded after each page's own <style>: remaps its palette to
+   the night-scene colours of the home page and swaps in the
+   pixel type, square corners and hard shadows.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --paper:#0b0d1c;          /* page background */
+  --paper-deep:#12152b;     /* raised surface */
+  --ink:#f1ead8;            /* text */
+  --ink-soft:#a9a3c0;
+  --ember:#ff6a3d;
+  --leaf:#7ddc6f;
+  --cobalt:#5ee0ff;
+  --butter:#ffd166;
+  --rose:#ff5c8a;
+  --accent:#5ee0ff;
+  --accent2:#ff6a3d;
+  --night:#07080f;
+  --line-px:#2a2c48;
+  --f-title:'Press Start 2P', ui-monospace, monospace;
+  --f-body:'Pixelify Sans', ui-sans-serif, system-ui, sans-serif;
+  --f-hud:'VT323', ui-monospace, monospace;
+}
+
+/* ---------- canvas: a starry night with scanlines ---------- */
+html{ background:var(--night); }
+body{
+  background-color:var(--night) !important;
+  background-image:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 3px),
+    radial-gradient(1px 1px at 12% 8%, #fff8dc 99%, transparent),
+    radial-gradient(1px 1px at 34% 22%, #fff8dc 99%, transparent),
+    radial-gradient(2px 2px at 58% 6%, #ffd166 99%, transparent),
+    radial-gradient(1px 1px at 76% 30%, #fff8dc 99%, transparent),
+    radial-gradient(1px 1px at 90% 12%, #fff8dc 99%, transparent),
+    radial-gradient(1px 1px at 22% 44%, #fff8dc 99%, transparent),
+    linear-gradient(to bottom, #0b0d24 0%, #07080f 60%) !important;
+  background-attachment:fixed !important;
+  background-size:auto, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, auto !important;
+  color:var(--ink) !important;
+  -webkit-font-smoothing:none;
+}
+::selection{ background:var(--butter) !important; color:#000 !important; }
+
+/* ---------- type ---------- */
+body, body :where(*){ font-family:var(--f-body) !important; }
+body :is(h1, h2, .day-number, .task-num, .phase-num, .journal-num, .back-link, .btn, nav a.nav-cta, .sec-label, .callout-label, .sc-label){
+  font-family:var(--f-title) !important; font-weight:400 !important; letter-spacing:.02em !important;
+}
+body :is(h1){ font-size:clamp(1.6rem, 4.4vw, 3rem) !important; line-height:1.25 !important; text-shadow:4px 4px 0 #000, 7px 7px 0 rgba(255,106,61,.55); }
+body :is(h2){ font-size:clamp(1.05rem, 2.6vw, 1.6rem) !important; line-height:1.4 !important; text-shadow:3px 3px 0 #000; }
+body :is(h3, h4, h5){ font-weight:600 !important; }
+body :is(h1, h2) em{ font-style:normal !important; color:var(--butter) !important; }
+body :is(.tech-tag, .day-tag, .task-tag, .sb-tag, .stat-pill, .topic-label, .day-meta, .phase-dates, code, pre, kbd, .data-table td, .data-table th, footer){
+  font-family:var(--f-hud) !important; font-size:1.05rem !important; letter-spacing:.04em !important;
+}
+.sec-label, .callout-label, .sc-label{ font-size:.62rem !important; color:var(--butter) !important; }
+.sec-label::before{ height:4px !important; width:12px !important; }
+.lead{ color:#d8d1c0 !important; }
+.btn, .back-link, nav a.nav-cta{ font-size:.62rem !important; }
+
+/* ---------- square everything, hard pixel shadows ---------- */
+body *, body *::before, body *::after{ border-radius:0 !important; }
+body :is(.concept-card, .feature-list li, .callout, .task-card, .day-card, .phase-card, .exercise-box, .topic-block, .role-card, .data-table, .showcase-banner){
+  border-color:var(--line-px) !important;
+  background-color:rgba(18,21,43,.92) !important;
+  box-shadow:4px 4px 0 #000 !important;
+}
+body :is(.concept-card, .task-card, .day-card, .phase-card, .role-card):hover{ box-shadow:6px 6px 0 #000, inset 0 0 0 2px var(--butter) !important; }
+
+/* ---------- the nav becomes a letterbox bar ---------- */
+nav{
+  background:#000 !important; color:var(--ink) !important;
+  border:0 !important; box-shadow:0 4px 0 #000, 6px 6px 0 var(--accent2) !important;
+  font-family:var(--f-hud) !important; font-size:1.1rem !important;
+}
+nav a::after{ background:var(--butter) !important; height:3px !important; }
+nav a.nav-cta{ background:var(--butter) !important; color:#000 !important; }
+nav a.nav-cta:hover{ background:var(--accent2) !important; color:#000 !important; }
+
+/* ---------- panels that used to be dark ink on paper ---------- */
+footer{ background:#000 !important; color:var(--ink-soft) !important; border-top:4px solid var(--line-px); }
+body :is(.course-badge, .showcase-banner, .callout.formula, .ca-status){
+  background:#000 !important; color:var(--ink) !important;
+  border:2px solid var(--butter) !important; box-shadow:5px 5px 0 var(--accent2) !important;
+}
+.data-table th{ background:#000 !important; color:var(--butter) !important; }
+.data-table td{ border-color:var(--line-px) !important; }
+
+/* ---------- bright fills get dark text ---------- */
+body :is(.btn-primary, .callout.cta, .content .highlight, .stat-pill:nth-child(-n+4), .phase-card .ps-active, .phase-card .ps-done,
+         .role-badge, .soon-tag, .back-link:hover, .btn-ghost:hover, .day-modal-close:hover, .badge-soon, .ca-chip.is-key){
+  color:#07080f !important;
+}
+.btn-primary{ background:var(--accent2) !important; border-color:#000 !important; box-shadow:5px 5px 0 #000 !important; }
+.btn-primary:hover{ background:var(--butter) !important; }
+.btn-ghost{ background:transparent !important; border-color:var(--ink) !important; color:var(--ink) !important; }
+.btn-ghost:hover, .back-link:hover{ background:var(--butter) !important; border-color:var(--butter) !important; }
+.back-link{ border-color:var(--ink) !important; }
+.callout.cta{ background:var(--accent2) !important; border-color:#000 !important; }
+.callout.cta a{ color:#000 !important; text-decoration-thickness:2px !important; }
+.content .highlight{ background:var(--butter) !important; }
+.stat-pill{ border-color:var(--line-px) !important; background:#12152b !important; }
+.stat-pill:nth-child(1){ background:var(--accent) !important; }
+.stat-pill:nth-child(2){ background:var(--butter) !important; }
+.stat-pill:nth-child(3){ background:var(--leaf) !important; }
+.stat-pill:nth-child(4){ background:var(--rose) !important; }
+.tech-tag, .day-tag, .task-tag, .sb-tag{ background:#12152b !important; border-color:#2b3e58 !important; color:var(--cobalt) !important; }
+.feature-list li::before{ color:var(--leaf) !important; }
+.section-divider hr{ border-top:4px dashed var(--line-px) !important; opacity:1 !important; }
+
+/* ---------- links + focus ---------- */
+:focus-visible{ outline:4px solid var(--butter) !important; outline-offset:3px; }
+.content a:not(.btn):not(.task-link){ color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; }
+
+/* ---------- motion ---------- */
+.reveal{ transition-timing-function:steps(5) !important; }
+@media (prefers-reduced-motion:reduce){ .reveal{ opacity:1 !important; transform:none !important; } }
+
+/* headings keep one face all the way down (em/span children included) */
+body :is(h1, h2, .day-number, .task-num, .phase-num, .journal-num, .back-link, .btn, .sec-label, .callout-label, .sc-label) *{
+  font-family:inherit !important; font-size:inherit !important; font-weight:inherit !important;
+}
+
+/* small screens: the nav scrolls sideways instead of spilling off-screen */
+@media (max-width:680px){
+  nav{ max-width:calc(100vw - 16px); overflow-x:auto; white-space:nowrap; font-size:.95rem !important; gap:12px !important; scrollbar-width:none; }
+  nav::-webkit-scrollbar{ display:none; }
+}
