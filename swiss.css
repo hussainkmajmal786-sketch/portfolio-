@@ -134,6 +134,7 @@ h1.name{
 }
 h1.name .accent{ color:var(--ember) !important; }
 h1.name .word{ margin-right:.12em; }
+h1.name{ margin-bottom:.18em !important; }
 .tagline{
   font-family:var(--font) !important; font-size:clamp(1.15rem, 2vw, 1.6rem) !important;
   color:var(--ink) !important; max-width:30em !important; line-height:1.35 !important;
