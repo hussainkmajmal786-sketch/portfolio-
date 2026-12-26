@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ajmal Hussain, electronics and AI</title>
+<meta name="description" content="Ajmal Hussain, electronics and communication student in Kerala. Circuits, software and AI projects, open to ECE and AI internships.">
+<meta name="author" content="Ajmal Hussain">
+<meta property="og:title" content="Ajmal Hussain">
+<meta property="og:description" content="Ajmal Hussain, electronics and communication student in Kerala. Circuits, software and AI projects, open to ECE and AI internships.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23141318' d='M27 3 13 11l-3 9-6 9 9-6 9-3 8-14zM14 20l-8 7 7-8a2.6 2.6 0 1 1 1 1z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+/* White paper, one black ink, a yellow highlighter. Same paper in both themes. */
+:root{color-scheme:light;--paper:#fff;--ink:#141318;--text:#1c1b20;--soft:#55535b;--line:#d7d6db;--tint:#f6f6f7;--mark:#ffe873;--script:"Italianno","Snell Roundhand","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--text);font:400 20px/1.5 "EB Garamond",Garamond,"Hoefler Text",Georgia,serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2,h3,.next b{font-family:var(--script);font-weight:400;color:var(--ink)}
+.up{font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:500;font-size:.64em;letter-spacing:.01em;font-variant-numeric:lining-nums}
+h2{font-size:clamp(60px,7.6vw,100px);line-height:.92;text-wrap:balance}
+h3{font-size:clamp(54px,5.4vw,74px);line-height:.95}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+#board{position:relative;isolation:isolate}
+#tracks{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:visible}
+#pen{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.wrap{width:min(1240px,100% - clamp(40px,9vw,150px));margin-inline:auto}
+@media(max-width:760px){.wrap{width:auto;margin-inline:20px 52px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="pen" aria-hidden="true"></canvas>
+<div id="board">
+<svg id="tracks" aria-hidden="true"></svg>
+
+<style>
+.hero{min-height:min(100svh,940px);display:flex;flex-direction:column;position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:20px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+#name{width:min(80vw,1080px);aspect-ratio:4800/1120;margin-block:auto clamp(28px,5vh,56px)}
+.intro{display:grid;grid-template-columns:minmax(0,34em) auto;gap:28px 60px;align-items:end;justify-content:space-between;padding-bottom:clamp(40px,8vh,84px)}
+.intro p{font-size:clamp(19px,1.9vw,24px);line-height:1.45}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.pad{display:inline-flex;align-items:center;min-height:52px;padding:6px 26px;border-radius:26px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
+.pad:hover{background:#3b3a42}
+.pad.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.pad.line:hover{background:var(--mark)}
+@media(max-width:760px){.hero{min-height:min(100svh,760px)}#name{width:100%;aspect-ratio:2600/2100}.intro{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px}nav a:first-child{width:100%}}
+</style>
+<header class="hero wrap">
+ <nav aria-label="Main"><a href="#board">Ajmal Hussain</a><a href="#work">Work</a><a href="#ai">AI</a><a href="#builds">Builds</a><a href="#about">About</a><a href="#contact">Contact</a><a href="/Ajmal-Hussain-Resume.pdf">Résumé</a></nav>
+ <h1 id="name" role="img" aria-label="Ajmal Hussain"></h1>
+ <div class="intro">
+  <p>I'm an electronics and communication student at College of Engineering Kidangoor, Kerala. I build circuits, the software that talks to them, and AI tools people can use.</p>
+  <div class="go"><a class="pad" href="#work">See the work</a><a class="pad line" href="#contact">Hire me as an intern</a></div>
+ </div>
+</header>
+
+<style>
+main section{padding-block:clamp(70px,10vw,130px)}
+#work{padding-bottom:0}
+.lead{max-width:34em;margin-top:14px;color:var(--soft);font-size:21px}
+.job{display:grid;gap:0;align-items:center;margin-top:clamp(110px,14vw,190px)}
+.a{grid-template-columns:minmax(0,5fr) 130px minmax(0,6fr)}
+.b{grid-template-columns:minmax(0,6fr) 130px minmax(0,5fr)}.b .say{order:3}.b [data-lane]{order:2}.b .show{order:1}
+[data-lane]{align-self:stretch}
+.state{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:12px}
+.state::before{content:"";width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);transition:background .4s}
+.on .state::before{background:var(--ink)}
+.say p+p{margin-top:12px}.say h3+p{margin-top:16px}.say p{max-width:32em}
+/* engraved-card frame: two fine rules, corners curved inward */
+.show{border:30px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23141318'%3E%3Cpath stroke-width='1.7' d='M17 1H73A16 16 0 0 0 89 17V73A16 16 0 0 0 73 89H17A16 16 0 0 0 1 73V17A16 16 0 0 0 17 1z'/%3E%3Cpath stroke-width='.8' d='M22.2 7H67.8A22 22 0 0 0 83 22.2V67.8A22 22 0 0 0 67.8 83H22.2A22 22 0 0 0 7 67.8V22.2A22 22 0 0 0 22.2 7z'/%3E%3C/svg%3E") 30 stretch;padding:clamp(4px,.8vw,12px)}
+.chain li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center;position:relative}
+.chain li+li{margin-top:30px}
+.chain li+li::before{content:"";position:absolute;left:min(95px,24%);z-index:-1;top:-60px;width:1.5px;height:calc(60px + 50%);background:var(--ink)}
+.chip{display:grid;place-items:center;min-height:62px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:50%;color:var(--ink);font:400 37px/.85 var(--script);text-align:center;background:var(--paper)}
+.chain li>span:last-child{line-height:1.4}
+@media(max-width:900px){.a,.b{grid-template-columns:minmax(0,1fr);gap:28px}.b .say,.b .show{order:0}.job [data-lane]{position:absolute;right:-26px;top:0;bottom:0;width:0}.job{position:relative}}
+@media(max-width:480px){.chain li{grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:16px}.chip{font-size:31px;padding:4px 6px}.show{border-width:22px;padding:4px 0}}
+</style>
+<main>
+<section id="work" class="wrap">
+ <h2>Follow the ink</h2>
+ <p class="lead">Eight projects along one line, then my AI work. Some of the panels are working simulations, so press things.</p>
+
+ <article class="job a">
+  <div class="say"><p class="state">In development, team of five</p><h3><span class="up">CEK</span> Bus Tracking</h3>
+   <p>Students wait for the college bus without knowing where it is. A small tracker on the bus reads its position and sends it over Wi-Fi, so they can check before leaving.</p>
+   <p>If a tracker goes quiet, riders on that bus can share their phone's location until it recovers. <a href="https://github.com/hussainkmajmal786-sketch/Alumtrack">Read the code</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How the signal travels">
+   <li><span class="chip"><span><span class="up">NEO-6M</span></span></span><span>Reads the GPS position</span></li>
+   <li><span class="chip"><span><span class="up">ESP32</span></span></span><span>Sends it over Wi-Fi, with no SIM card</span></li>
+   <li><span class="chip">Convex</span><span>Matches it to the route and works out arrival times</span></li>
+   <li><span class="chip">Flutter app</span><span>Shows the bus on Android, iPhone and the web</span></li>
+  </ol>
+ </article>
+
+ <style>
+ .cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);margin-top:26px}
+ .cars button{all:unset;cursor:pointer;box-sizing:border-box;display:grid;justify-items:center;gap:8px;padding:12px 4px;border:2px solid var(--ink);border-top-width:0;border-radius:0 0 8px 8px;font-weight:700;font-size:16px;text-align:center}
+ .cars button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+ .cars svg{width:min(64px,90%);transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s}
+ .cars [aria-pressed=false] svg{transform:translateY(-14px);opacity:.14}
+ .seg{display:flex;align-items:center;gap:24px}.seg svg{width:92px;flex:none;background:#141318;border-radius:10px;padding:12px}
+ .seg polygon{fill:#35343b;transition:fill .15s}.seg .lit{fill:#fff}
+ .seg output{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.25}
+ .note{margin-top:18px;font-size:16px;color:var(--soft)}
+ </style>
+ <article class="job b">
+  <div class="say"><p class="state">College lab project, team of four</p><h3>Parking display</h3>
+   <p>A sign that tells drivers how many of four spaces are free. It uses digital logic ICs only, with no microcontroller and no code.</p>
+   <p>Press a space to park or drive off, and watch the count change.</p></div>
+  <div data-lane></div>
+  <div class="show" data-pin>
+   <div class="seg"><svg id="digit" viewBox="0 0 60 104" aria-hidden="true"></svg><output id="free" aria-live="polite">2 spaces free</output></div>
+   <div class="cars" id="cars"></div>
+   <p class="note">Browser simulation of the display's behaviour.</p>
+  </div>
+ </article>
+
+ <article class="job a">
+  <div class="say"><p class="state">In development</p><h3>Xerocx</h3>
+   <p>Printing at college means standing in line at the counter. I'm building Xerocx so you can send the file from anywhere, pay online, and collect pages that are already printed.</p>
+   <p>Next comes a plug-in box for each printer, on a PCB of my own.</p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How a print job travels">
+   <li><span class="chip">Flutter</span><span>Upload the document</span></li>
+   <li><span class="chip">Razorpay</span><span>Pay before you arrive</span></li>
+   <li><span class="chip">Supabase</span><span>Hold your place in the queue</span></li>
+   <li><span class="chip">Print agent</span><span>Print it with nobody at the counter</span></li>
+  </ol>
+ </article>
+
+ <style>
+ .room svg{display:block;width:100%;height:auto}
+ .sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+ .sw button{font:inherit;font-weight:700;min-height:52px;border-radius:26px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+ .sw [aria-checked=true]{background:var(--ink);color:#fff}
+ #blades{transform-origin:150px 74px;animation:spin .9s linear infinite paused}.fan #blades{animation-play-state:running}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ #glow{opacity:0;transition:opacity .3s}.lamp #glow{opacity:1}#bulb{fill:#cbcacf;transition:fill .3s}.lamp #bulb{fill:#ffd84a}
+ #led{fill:#cbcacf}.plug #led{fill:#ffb800}
+ </style>
+ <article class="job b">
+  <div class="say"><p class="state">Built</p><h3>Room automation</h3>
+   <p>An ESP32 drives a relay board that switches a fan, a light and one more outlet, all from a phone through ESP RainMaker.</p>
+   <p>Next I'm adding a backup Wi-Fi network, so it keeps working when the main one drops.</p></div>
+  <div data-lane></div>
+  <div class="show room lamp fan" data-pin id="room">
+   <svg viewBox="0 0 560 270" role="img" aria-label="A room with a ceiling fan, a hanging lamp and an outlet">
+    <defs><radialGradient id="lg"><stop stop-color="#ffd84a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="560" height="270" rx="10" fill="#f6f6f7"/><path d="M0 222h560" stroke="#141318" stroke-width="2"/>
+    <circle id="glow" cx="390" cy="112" r="150" fill="url(#lg)"/>
+    <g id="blades" fill="#141318"><path id="bl" d="M150 74c-6-20-14-44-4-58 14-4 22 26 12 54z"/><use href="#bl" transform="rotate(120 150 74)"/><use href="#bl" transform="rotate(240 150 74)"/></g>
+    <circle cx="150" cy="74" r="12" fill="#1c1b20"/><circle cx="150" cy="74" r="66" fill="none" stroke="#d7d6db" stroke-width="2"/>
+    <path d="M390 0v62" stroke="#1c1b20" stroke-width="3"/><path d="M352 104c4-28 18-42 38-42s34 14 38 42z" fill="#141318"/><circle id="bulb" cx="390" cy="108" r="14"/>
+    <g transform="translate(492 140)"><rect width="44" height="60" rx="6" fill="#fff" stroke="#141318" stroke-width="2"/><circle cx="15" cy="28" r="4" fill="#17161a"/><circle cx="29" cy="28" r="4" fill="#17161a"/><circle cx="22" cy="40" r="5" fill="#17161a"/><circle id="led" cx="22" cy="12" r="4"/></g>
+    <path d="M40 222v-52h190v52M40 188h190" stroke="#141318" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="50" y="164" width="60" height="20" rx="8" fill="#fff" stroke="#141318" stroke-width="2"/>
+   </svg>
+   <div class="sw" id="sw"><button role="switch" aria-checked="true" data-k="fan">Fan</button><button role="switch" aria-checked="true" data-k="lamp">Light</button><button role="switch" aria-checked="false" data-k="plug">Outlet</button></div>
+   <p class="note">Browser simulation. It isn't connected to a real room.</p>
+  </div>
+ </article>
+
+ <article class="job a">
+  <div class="say"><p class="state">Online</p><h3><span class="up">st(AI)way</span></h3>
+   <p>The website I'm building with the team behind our IEEE student branch's weekend AI series. Each weekend's sessions get a page with images and a registration form.</p>
+   <p>Organisers change events and the homepage from a dashboard, without touching code.</p>
+   <p><a href="https://staiway.pages.dev">staiway.pages.dev</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How the site works">
+   <li><span class="chip">Pages</span><span>Serves the site from Cloudflare</span></li>
+   <li><span class="chip"><span><span class="up">D1</span></span></span><span>Stores events and homepage content</span></li>
+   <li><span class="chip">Dashboard</span><span>Lets organisers edit both</span></li>
+  </ol>
+ </article>
+
+ <article class="job b">
+  <div class="say"><p class="state">Online</p><h3><span class="up">IEEE</span> Volunteer Connect</h3>
+   <p>Our student branch used to coordinate volunteers through spreadsheets and chat threads. This gives everyone one shared record of who is helping, where, and what still needs people.</p>
+   <p><a href="https://ieee-vc-cek-main.web.app">ieee-vc-cek-main.web.app</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How volunteering works on the site">
+   <li><span class="chip">Events</span><span>Coordinators post where help is needed</span></li>
+   <li><span class="chip">Sign-up</span><span>Volunteers pick a role that suits them</span></li>
+   <li><span class="chip">Points</span><span>Contributions are logged and earn badges</span></li>
+   <li><span class="chip">Firebase</span><span>Hosts the site and stores the record</span></li>
+  </ol>
+ </article>
+
+ <article class="job a">
+  <div class="say"><p class="state">Online</p><h3>Fund Easy</h3>
+   <p>Clubs, housing societies and colleges often track money in notebooks and forms. Fund Easy collects dues and donations, sells event tickets, and gives every payment a numbered receipt.</p>
+   <p>I founded it and look after its marketing.</p>
+   <p><a href="https://fund-easy.vercel.app">fund-easy.vercel.app</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How a payment travels">
+   <li><span class="chip">One link</span><span>The organiser shares it with members</span></li>
+   <li><span class="chip">Razorpay</span><span>Members pay by UPI, card or netbanking</span></li>
+   <li><span class="chip">Receipt</span><span>Each payment gets its own number</span></li>
+   <li><span class="chip"><span><span class="up">QR</span> pass</span></span><span>Event tickets are scanned at the door</span></li>
+  </ol>
+ </article>
+
+ <article class="job b">
+  <div class="say"><p class="state">Built, August 2026</p><h3>Laureate <span class="up">2K26</span></h3>
+   <p>Graduation day at my college means getting 2,047 graduates through registration, the stage, photo booths, lunch and certificates. Laureate runs every desk from one shared record.</p>
+   <p>Each graduate gets one printed QR pass. It checks them in, and afterwards it opens their own photos.</p>
+   <p>Volunteers can only change what their desk is responsible for, and the database itself enforces that. <a href="https://github.com/hussainkmajmal786-sketch/laureate-2k26">Read the code</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How a graduate moves through the day">
+   <li><span class="chip"><span><span class="up">QR</span> pass</span></span><span>Identifies the graduate at every desk</span></li>
+   <li><span class="chip">Stage</span><span>Calls the next name and records the time</span></li>
+   <li><span class="chip">Queue board</span><span>Shows photo booth turns on a TV</span></li>
+   <li><span class="chip">Photos</span><span>Sorted to each graduate by their time on stage</span></li>
+  </ol>
+ </article>
+
+ <div class="more"><div data-lane></div>
+  <div><h3>Concept websites</h3><p>Two scroll-driven pages made to practise motion and art direction: <a href="https://expresso-tau.vercel.app">an espresso machine</a> and <a href="https://olea-cafe.vercel.app">a coffee house</a>.</p></div>
+  <div><h3>SoundWave</h3><p>A music player that plays your own files, streams freely licensed tracks and works offline. <a href="https://tryeuwii.vercel.app">Open it</a></p></div>
+  <div><h3>Noon</h3><p>A website for an online school I direct, with programmes, live classes and habit tracking. <a href="https://noon-academy1.vercel.app">Open it</a></p></div>
+ </div>
+</section>
+
+<style>
+#ai{padding-bottom:0;margin-top:clamp(40px,6vw,90px)}
+.head{display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 60px}
+.gw{display:grid;gap:14px}
+.gw li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center}
+.gw button.chip{cursor:pointer}
+.gw button.chip:hover{background:var(--mark)}
+.gw .hit .chip{background:var(--ink);color:#fff}
+.gw .down .chip{color:#76747d;border-style:dashed;border-color:#76747d}
+#send{margin-top:24px;border:0;cursor:pointer;font:inherit;font-weight:800}
+#reply{display:block;margin-top:18px;font-size:clamp(19px,2vw,23px);font-weight:800;line-height:1.35;min-height:2.7em}
+.more{display:grid;grid-template-columns:90px repeat(3,minmax(0,1fr));gap:0 60px;margin-top:clamp(110px,14vw,190px)}
+.more div:not([data-lane]){border-top:2px solid var(--line);padding-top:20px}
+.more h3{font-size:clamp(46px,4vw,56px);margin-bottom:8px}
+@media(max-width:900px){.head,.more{grid-template-columns:minmax(0,1fr);gap:30px;position:relative}.head [data-lane],.more [data-lane]{position:absolute;right:-26px;top:0;bottom:0;width:0}}
+@media(max-width:480px){.gw li{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px}}
+</style>
+<section id="ai" class="wrap">
+ <div class="head"><div data-lane></div><div><h2><span class="up">AI</span> work, with the code to read</h2>
+  <p class="lead">Four AI projects with public repositories. Each says plainly what runs today and what is still to come.</p></div></div>
+
+ <article class="job b">
+  <div class="say"><p class="state">Released, version 0.1.0</p><h3><span class="up">LLM</span> Gateway</h3>
+   <p>Apps built on one AI provider stop when that provider does. This puts a single endpoint in front of Claude, Cloudflare Workers AI and Ollama. When one fails, it retries, then moves to the next.</p>
+   <p>After repeated failures a provider is skipped until it recovers. It also caches answers, limits request rates and reports the cost of each call.</p>
+   <p>TypeScript, for Cloudflare Workers, Node or Docker. <a href="https://github.com/hussainkmajmal786-sketch/llm-gateway">Read the code</a></p></div>
+  <div data-lane></div>
+  <div class="show" data-pin>
+   <ul class="gw" id="gw"></ul>
+   <button class="pad" id="send" type="button">Send a request</button>
+   <output id="reply" aria-live="polite">Claude is switched off. Send a request to see what happens.</output>
+   <p class="note">Press a provider to switch it on or off. Browser simulation, no AI is called.</p>
+  </div>
+ </article>
+
+ <article class="job a">
+  <div class="say"><p class="state">In development, 2 of 7 phases done</p><h3>Dream Tutor</h3>
+   <p>Students forget most topics long before the exam. Dream Tutor will turn their own notes into short audio classes and quizzes on what they are about to forget, starting with fourth-semester ECE at KTU.</p>
+   <p>Today it signs students in, takes their notes and reads them, handwriting included. Words it can't read are marked, never guessed. Quizzes and audio come next.</p>
+   <p>Next.js, Supabase and Gemini. <a href="https://github.com/hussainkmajmal786-sketch/dream-tutor">Read the code</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How notes are read">
+   <li><span class="chip">Upload</span><span>Photos and PDFs, private to each student</span></li>
+   <li><span class="chip">Gemini</span><span>Reads scans. Typed PDFs skip it, so they cost nothing</span></li>
+   <li><span class="chip">pgvector</span><span>Stores each passage so it can be found by meaning</span></li>
+   <li><span class="chip">Syllabus</span><span>Will match passages to KTU modules</span></li>
+  </ol>
+ </article>
+
+ <article class="job b">
+  <div class="say"><p class="state">Built, open source</p><h3>Atom</h3>
+   <p>A chat assistant for India that answers in English, Malayalam, Hindi and other Indian languages. Its brain is Amazon's open-weight Ergo model, reached through Amazon Bedrock in Mumbai.</p>
+   <p>I built the app around the model: streaming chat, saved conversations, a passcode, a limit per person, and the real cost shown under every reply.</p>
+   <p>JavaScript with no dependencies. <a href="https://github.com/hussainkmajmal786-sketch/atom-ergo">Read the code</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How a message travels">
+   <li><span class="chip">Chat page</span><span>Sends the question</span></li>
+   <li><span class="chip">Atom</span><span>Checks passcode and limits, adds its instructions</span></li>
+   <li><span class="chip">Bedrock</span><span>Runs Ergo, so no GPU is needed</span></li>
+   <li><span class="chip">Reply</span><span>Streams back word by word, with its cost</span></li>
+  </ol>
+ </article>
+
+ <article class="job a">
+  <div class="say"><p class="state">In development</p><h3>Pixaura</h3>
+   <p>A photo enhancer that restores faces and sharpens small images. The app only asks for work. The server decides who may process, which model runs and what it costs, so a tampered phone can't cheat it.</p>
+   <p>The job queue, credits and billing checks are built and tested. The GPU model isn't connected yet, so a stand-in fills its place.</p>
+   <p>Flutter, Firebase, FastAPI and PyTorch. <a href="https://github.com/hussainkmajmal786-sketch/pixaura">Read the code</a></p></div>
+  <div data-lane></div>
+  <ol class="show chain" data-pin aria-label="How a photo is processed">
+   <li><span class="chip">Flutter app</span><span>Uploads the photo and waits</span></li>
+   <li><span class="chip">Functions</span><span>Check credits and create the job</span></li>
+   <li><span class="chip"><span><span class="up">AI</span> worker</span></span><span>Finds faces, restores them, enlarges the image</span></li>
+   <li><span class="chip">Firestore</span><span>Tells the app when it is ready</span></li>
+  </ol>
+ </article>
+
+ <div class="more"><div data-lane></div>
+  <div><h3>Argus</h3><p>A desktop investigation assistant for cybersecurity teams, to help analysts get through incidents faster. In progress.</p></div>
+  <div><h3>City energy assistant</h3><p>My entry for the IEEE GenAI for Good Challenge, on saving energy in the city of Rivne, Ukraine.</p></div>
+  <div><h3>Offline laptop agent</h3><p>A coding assistant that runs a 7-billion-parameter model on my own 6 GB graphics card through Ollama, with no internet.</p></div>
+ </div>
+</section>
+
+<style>
+#builds{padding-bottom:0;margin-top:clamp(40px,6vw,90px)}
+.shelf{display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 60px}
+.ics{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:26px 22px;margin-top:40px}
+.ics .chip{min-height:88px;font-size:37px;text-decoration:none;transition:background .2s,color .2s}
+.ics .chip:hover{background:var(--mark)}
+.ics .star,.ics .star:hover{background:var(--ink);color:#fff}
+@media(max-width:900px){.shelf{grid-template-columns:minmax(0,1fr);position:relative}.shelf [data-lane]{position:absolute;right:-26px;top:0;bottom:0;width:0}}
+@media(max-width:480px){.ics{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.ics .chip{font-size:31px;min-height:80px}}
+</style>
+<section id="builds" class="wrap shelf">
+ <div data-lane></div>
+ <div><h2>Twenty Arduino builds from one internship</h2>
+  <p class="lead">In May and June 2026 I was an IoT Assistant Intern on the PM Vikas programme at IIIT Kottayam. I covered electronics, networking and cloud, then built these. Every label opens its code on GitHub, and the filled one is the flagship.</p>
+  <ul class="ics" id="ics"></ul></div>
+</section>
+
+<style>
+#bench{margin-top:clamp(110px,14vw,190px);position:relative}
+#bench::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(var(--paper) 0 38px,var(--line) 38px 39px);z-index:-2;opacity:.75}
+.next{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 90px;gap:0 60px}
+.next li{padding-block:24px;border-top:2px solid var(--line)}.next li:first-child{border-top:0;padding-top:4px}
+.next b{display:block;font-size:clamp(46px,4.2vw,58px);line-height:.95;margin-bottom:6px}
+.who{display:grid;grid-template-columns:90px minmax(0,5fr) minmax(0,6fr);gap:0 60px;align-items:start}
+.who p{margin-top:16px;max-width:32em}
+.roles{margin-top:30px}.roles li{padding:12px 0;border-top:2px solid var(--line)}.roles b{display:block;font-weight:800}
+.bom{width:100%;border-collapse:collapse;text-align:left}
+.bom caption{text-align:left;font:400 clamp(46px,4.2vw,58px)/1 var(--script);color:var(--ink);padding-bottom:12px}
+.bom td,.bom th{padding:11px 0;border-top:2px solid var(--line);vertical-align:top;font-weight:500}.bom th{font-weight:700;padding-right:18px;width:46%}
+@media(max-width:900px){.next,.who{grid-template-columns:minmax(0,1fr);gap:32px;position:relative}.next [data-lane],.who [data-lane]{position:absolute;right:-26px;top:0;bottom:0;width:0}}
+</style>
+<section id="bench"><div class="wrap next">
+ <div><h2>Still in draft</h2><p class="lead">In progress or still on paper. None of these is finished yet.</p></div>
+ <ul>
+  <li><b><span class="up">NYQUIST'27</span> website</b>The site for a national ECE tech fest at my college, told as one continuous story as you scroll.</li>
+  <li><b>A brain-style network on an <span class="up">FPGA</span></b>Spiking neurons written in Verilog, which only use power when a signal arrives.</li>
+  <li><b>A calculator with an <span class="up">AI</span> key</b>A scientific calculator that works as normal until one key opens a chat, on a custom PCB.</li>
+  <li><b>DeskMode</b>Plug a phone into a laptop by USB and use the phone as a full desktop. <a href="https://github.com/hussainkmajmal786-sketch/DeskMode">See the repository</a></li>
+ </ul>
+ <div data-lane></div>
+</div></section>
+
+<section id="about" class="wrap who">
+ <div data-lane></div>
+ <div><h2>Who is holding the pen</h2>
+  <p>I'm from Thrissur, in the second year of a B.Tech in Electronics and Communication under KTU. Several of my projects go after things that slow students down, like waiting for a bus or queueing for a print.</p>
+  <p>I write C, C++, Python and Java.</p>
+  <ul class="roles">
+   <li><b>Co-founder and creative lead</b><a href="https://nexr-one.vercel.app">Nexr Consultancy Services</a></li>
+   <li><b>Founder and CMO</b>Fund Easy</li>
+   <li><b>Membership Development Coordinator</b>IEEE Student Branch, College of Engineering Kidangoor</li>
+   <li><b>Campus Ambassador, 2026</b>IEEE Day and IEEEXtreme 20.0</li>
+   <li><b>Director and social media head</b>Noon Academy</li>
+   <li><b>IoT Assistant Intern, May to June 2026</b>PM Vikas programme, IIIT Kottayam</li>
+  </ul></div>
+ <table class="bom"><caption>What I build with</caption><tbody id="bom"></tbody></table>
+</section>
+
+<style>
+#contact{padding-block:clamp(60px,8vw,110px) clamp(70px,9vw,120px)}
+#contact .lead{margin-bottom:34px;max-width:25em}
+#end{font-size:clamp(17px,2.6vw,34px);min-height:clamp(64px,8vw,104px);border-radius:60px;padding-inline:clamp(20px,4vw,56px);max-width:100%;overflow-wrap:anywhere;transition:box-shadow .5s,background .2s}
+#end.on{box-shadow:0 0 0 7px var(--mark)}
+.links{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:30px}.links>*{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.links button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+footer p{padding-bottom:26px;color:var(--soft)}
+</style>
+<section id="contact" class="wrap">
+ <h2>Put me on your team</h2>
+ <p class="lead">I'm looking for internships in electronics and AI. If you have a circuit to bring up or an idea to prototype, write to me.</p>
+ <a class="pad" id="end" href="mailto:hussainkmajmal786@gmail.com">hussainkmajmal786@gmail.com</a>
+ <div class="links"><a href="/Ajmal-Hussain-Resume.pdf">Download résumé (PDF)</a><button id="copy" type="button">Copy email</button><a href="https://github.com/hussainkmajmal786-sketch">GitHub</a><a href="https://www.linkedin.com/in/ajmal-hussain-29b73b270">LinkedIn</a></div>
+</section>
+</main>
+<footer><p class="wrap">Ajmal Hussain, 2026</p></footer>
+</div>
+
+<script type="module">
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- small demos ---------- */
+$('#bom').innerHTML=[['Arduino Uno','Twenty internship builds'],['ESP32','Bus tracking, room automation'],['NEO-6M GPS','Bus tracking'],['Digital logic ICs','Parking display'],['Relay board','Room automation'],['Flutter','Bus tracking, Xerocx, Pixaura'],['Next.js, TypeScript','Laureate 2K26, Dream Tutor'],['Convex','Bus tracking'],['Supabase','Xerocx, Laureate 2K26, Dream Tutor'],['Razorpay','Xerocx, Fund Easy'],['Firebase','IEEE Volunteer Connect, Pixaura'],['Cloudflare Workers','LLM Gateway, Atom'],['Amazon Bedrock','Atom'],['Gemini, pgvector','Dream Tutor'],['FastAPI, PyTorch','Pixaura'],['Cloudflare Pages, D1','st(AI)way']].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+$('#ics').innerHTML=[["AI automation platform", "AI-Powered-Smart-Automation-and-Monitoring-Platform-Using-Arduino-Uno"], ["Energy monitor", "Smart-Energy-Monitoring-and-Management-System-Using-Arduino-Uno"], ["Health alert", "health-monitering-"], ["Smart city hub", "smart-city"], ["Industrial safety", "industrial-safety"], ["Farm monitor", "SMART-AGRICULTURE-MONITERING-SYSYTEM-"], ["Weather station", "smart-whether-monitering-"], ["Traffic lights", "smart-traffic-system-"], ["Pump control", "smart-water-monitering-"], ["Temperature fan", "arduino-temperature-controlled-fan"], ["Parking gate", "smart-parking-gate-sysytem"], ["Parking guide", "smart-parking-2"], ["Home security", "smart-home-security-system-"], ["Home security, version 2", "smart-home-security"], ["Gas leak alarm", "gas-leakage"], ["Fire alarm", "flame-sensing"], ["Water tank level", "water-lvel"], ["Street light", "street-light"], ["Smart dustbin", "dust-bin-smart"], ["Hand sanitiser", "smart-sanitizer"]].map((b,i)=>`<li><a class="chip${i?'':' star'}" href="https://github.com/hussainkmajmal786-sketch/${b[1]}"><span>${b[0].replace(/\bAI\b|\b2\b/,m=>`<span class="up">${m}</span>`)}</span></a></li>`).join('');
+const H=y=>`10,${y} 16,${y-5} 44,${y-5} 50,${y} 44,${y+5} 16,${y+5}`,V=(x,y)=>`${x},${y} ${x+5},${y+6} ${x+5},${y+32} ${x},${y+38} ${x-5},${y+32} ${x-5},${y+6}`;
+$('#digit').innerHTML=[H(8),V(52,11),V(52,55),H(96),V(8,55),V(8,11),H(52)].map(p=>`<polygon points="${p}"/>`).join('');
+const SEG=['1111110','0110000','1101101','1111001','0110011'],taken=[1,0,1,0];
+$('#cars').innerHTML=taken.map((_,i)=>`<button type="button"><svg viewBox="0 0 60 96" aria-hidden="true"><rect x="6" y="4" width="48" height="88" rx="15" fill="#141318"/><path d="M13 32q17-10 34 0l-4 14H17z" fill="#fff"/><path d="M17 72h26l3 10q-16 6-32 0z" fill="#fff"/><rect x="17" y="48" width="26" height="22" rx="3" fill="#55535b"/><path d="M11 9h9M40 9h9" stroke="#ffd84a" stroke-width="5" stroke-linecap="round"/></svg><span></span></button>`).join('');
+function park(){let n=0;$$('#cars button').forEach((b,i)=>{n+=!taken[i];b.setAttribute('aria-pressed',!!taken[i]);b.setAttribute('aria-label',`Space ${i+1}`);b.lastChild.textContent=taken[i]?'Taken':'Free'});
+ $$('#digit polygon').forEach((p,i)=>p.classList.toggle('lit',SEG[n][i]==='1'));$('#free').textContent=n?`${n} space${n>1?'s':''} free`:'Full'}
+$$('#cars button').forEach((b,i)=>b.onclick=()=>{taken[i]^=1;park()});park();
+$$('#sw button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);$('#room').classList.toggle(b.dataset.k,on)});
+/* gateway: 3 tries each, and a provider is skipped once 3 calls have failed */
+const G=[['Claude',0,0],['Workers AI',1,0],['Ollama',1,0]].map(([n,up,f])=>({n,up,f}));let hitG=-1;
+$('#gw').innerHTML=G.map(g=>`<li><button type="button" class="chip"><span>${g.n.replace('AI','<span class="up">AI</span>')}</span></button><span></span></li>`).join('');
+function gate(){$$('#gw li').forEach((li,i)=>{const g=G[i];li.className=(g.up?'':'down ')+(hitG===i?'hit':'');li.firstChild.setAttribute('aria-pressed',!!g.up);li.lastChild.textContent=hitG===i?'Answered':g.up?'On':g.f>=3?'Off, being skipped':'Off'})}
+$$('#gw button').forEach((b,i)=>b.onclick=()=>{G[i].up^=1;G[i].f=0;hitG=-1;gate()});
+$('#send').onclick=()=>{let n=0;const skip=[];hitG=-1;for(let i=0;i<G.length;i++){const g=G[i];if(g.up){n++;hitG=i;break}if(g.f>=3){skip.push(g.n);continue}n+=3;g.f=3}
+ $('#reply').textContent=hitG<0?'Every provider is off, so the request fails. Switch one on.':`${G[hitG].n} answered on attempt ${n}${skip.length?`. ${skip.join(' and ')} skipped`:''}.`;gate()};gate();
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('hussainkmajmal786@gmail.com');e.target.textContent='Email copied'}catch{e.target.textContent='Copy blocked, select the address above'}};
+
+/* ---------- the ink ---------- */
+/* Each letter: x offset, outline, brush width, pen strokes in writing order (Italianno, SIL Open Font License). */
+const NAME=[[[0,"M87 25Q56 25 36 7Q17 -11 21 -47Q22 -60 28 -74Q33 -89 40 -103Q46 -117 52 -117Q57 -117 53 -109Q40 -82 40 -61Q40 -39 56 -28Q71 -17 96 -17Q145 -17 204 -48Q263 -80 326 -130Q389 -179 447 -233Q408 -235 374 -237Q340 -239 314 -239Q292 -239 261 -235Q230 -231 213 -214Q206 -207 200 -194Q195 -180 195 -166Q195 -162 196 -158Q196 -155 197 -151Q193 -153 182 -154Q172 -156 169 -167Q168 -170 168 -177Q168 -193 180 -204Q192 -214 209 -222Q226 -230 240 -236Q273 -250 308 -259Q343 -268 379 -268Q420 -268 481 -265Q528 -311 568 -352Q608 -393 633 -420Q668 -457 708 -484Q747 -510 788 -521H733Q698 -521 657 -518Q616 -515 580 -505Q544 -495 520 -475Q505 -462 498 -446Q490 -429 490 -415Q490 -396 501 -389Q502 -389 502 -388Q502 -388 502 -388Q502 -385 495 -382Q488 -378 485 -380Q475 -387 468 -408Q460 -430 462 -443Q467 -474 490 -494Q512 -513 546 -524Q579 -535 616 -539Q654 -543 688 -544Q723 -545 747 -545H856Q858 -545 857 -544Q882 -555 910 -566Q937 -577 957 -577Q962 -577 968 -574Q973 -571 973 -568Q973 -563 953 -563Q943 -563 932 -560Q922 -556 905 -538Q891 -524 870 -493Q849 -462 824 -420Q799 -379 774 -332Q749 -286 726 -241Q703 -196 686 -158Q684 -152 675 -130Q666 -109 658 -84Q650 -58 650 -38Q650 -11 669 -11Q678 -11 687 -15Q700 -20 714 -30Q728 -40 741 -53Q767 -78 785 -102Q803 -125 807 -130Q810 -135 814 -135Q818 -135 818 -130Q818 -127 815 -122Q808 -112 789 -88Q770 -63 744 -38Q719 -13 690 0Q681 4 671 6Q661 9 651 9Q631 9 614 -5Q598 -19 598 -51Q598 -80 610 -114Q621 -147 631 -168Q651 -211 678 -264Q706 -317 736 -370Q765 -423 790 -466Q815 -509 831 -530Q815 -530 788 -518Q761 -505 730 -484Q700 -464 674 -437Q643 -405 602 -359Q562 -313 515 -263Q538 -262 561 -262Q584 -261 607 -261Q623 -261 642 -264Q662 -268 679 -276Q679 -276 674 -266Q668 -255 656 -244Q643 -234 622 -232Q603 -231 584 -230Q565 -230 546 -230Q530 -230 514 -230Q499 -230 484 -231Q438 -183 388 -138Q338 -92 287 -55Q236 -18 186 4Q135 25 87 25Z",76,[[50,-115,29,-48,45,-8,96,2,208,-29,353,-136,465,-241,577,-361,706,-473,818,-532],[882,-553,850,-521,762,-361,674,-200,637,-112,626,-56,658,-5,722,-29,778,-83,813,-133],[497,-391,478,-433,494,-478,593,-523,722,-534,826,-537,914,-565,969,-571],[191,-159,200,-208,273,-244,369,-255,497,-247,617,-250,675,-276]]],[768,"M195 -382Q181 -382 175 -391Q171 -396 171 -404Q171 -420 187 -430Q196 -436 207 -436Q221 -436 227 -427Q231 -422 231 -414Q231 -398 215 -388Q206 -382 195 -382ZM-283 350Q-321 350 -356 332Q-392 315 -409 279Q-415 266 -417 252Q-419 237 -419 223V212Q-419 204 -417 198Q-415 191 -407 191Q-404 191 -404 193Q-404 199 -406 205Q-407 211 -407 218Q-407 264 -378 288Q-348 312 -304 312Q-286 312 -267 308Q-248 304 -231 297Q-168 270 -122 220Q-75 171 -40 109Q-5 47 23 -17Q47 -73 63 -122Q79 -171 88 -203Q98 -235 101 -238Q117 -254 143 -264Q169 -275 184 -275Q196 -275 196 -269Q196 -261 187 -261Q176 -261 167 -256Q158 -250 153 -242Q144 -229 128 -195Q111 -161 92 -116Q72 -72 53 -26Q34 19 18 57Q-6 114 -36 168Q-67 223 -109 266Q-151 310 -208 335Q-242 350 -283 350Z",70,[[194,-269,138,-249,98,-168,26,8,-54,164,-159,273,-292,330,-383,305,-412,241,-410,192],[186,-428,210,-396]]],[903,"M40 15Q36 15 40 6Q45 -3 50 -14Q54 -25 59 -38Q69 -62 81 -92Q93 -122 104 -150Q115 -179 124 -200Q132 -220 135 -226Q121 -211 102 -188Q82 -166 65 -145Q48 -124 39 -112Q36 -108 34 -108Q32 -108 32 -113Q32 -121 37 -128Q56 -152 80 -182Q103 -212 122 -238Q141 -263 146 -271Q157 -273 178 -277Q200 -281 208 -288Q211 -291 214 -291Q216 -291 216 -288Q217 -284 214 -280Q208 -273 194 -248Q179 -222 162 -191Q146 -160 132 -135Q148 -154 164 -171Q179 -188 185 -195Q197 -207 218 -225Q239 -243 262 -258Q285 -273 302 -275Q306 -276 309 -276Q312 -276 315 -276Q334 -276 334 -262Q334 -256 331 -248Q328 -240 323 -232Q317 -220 303 -194Q289 -169 278 -148L325 -195Q337 -207 358 -225Q379 -243 402 -258Q425 -273 442 -275Q446 -276 450 -276Q453 -276 455 -276Q477 -276 477 -260Q477 -248 464 -228Q457 -217 442 -191Q427 -165 412 -134Q396 -104 385 -78Q374 -52 374 -40Q374 -26 388 -26Q401 -26 422 -42Q442 -57 464 -79Q485 -101 501 -121Q508 -129 514 -138Q521 -146 522 -147Q524 -145 524 -140Q524 -133 520 -126Q515 -120 511 -115Q492 -90 468 -63Q443 -36 414 -18Q385 1 352 4Q342 5 332 0Q322 -5 322 -16Q322 -30 330 -49Q337 -68 346 -87Q356 -106 361 -118Q379 -153 394 -184Q409 -215 415 -228Q418 -234 418 -238Q418 -245 407 -239Q396 -233 380 -221Q365 -209 352 -198Q339 -186 335 -182Q318 -165 294 -136Q271 -107 251 -76Q231 -44 223 -17Q213 -8 204 -8Q197 -8 192 -13Q188 -18 188 -25Q188 -45 200 -72Q213 -100 221 -118Q239 -153 254 -184Q269 -215 275 -228Q278 -234 278 -238Q278 -245 267 -239Q256 -233 240 -221Q225 -209 212 -198Q199 -186 195 -182Q171 -157 150 -131Q130 -105 116 -75Q108 -57 99 -35Q90 -13 84 2Q71 3 58 9Q45 15 40 15Z",76,[[27,-109,107,-208,216,-292],[152,-273,136,-184,75,-32,38,10],[115,-128,204,-208,276,-253,322,-269],[322,-269,260,-144,199,-19],[260,-136,348,-217,420,-253,467,-269],[467,-269,404,-168,354,-64,358,-19,404,-26,468,-83,524,-149]]],[1373,"M170 3Q160 3 153 -1Q146 -5 146 -16Q146 -30 153 -48Q160 -66 169 -84Q178 -101 185 -112Q150 -75 112 -42Q93 -26 70 -12Q47 2 21 2Q11 2 7 -4Q3 -11 3 -20Q3 -25 4 -27Q9 -66 29 -108Q49 -150 78 -187Q107 -224 137 -247Q171 -273 212 -273H327Q332 -273 332 -269Q332 -261 323 -261Q313 -261 303 -248Q293 -236 288 -228Q281 -217 266 -191Q251 -165 236 -134Q220 -104 209 -78Q198 -52 198 -40Q198 -26 212 -26Q227 -26 246 -40Q265 -54 284 -74Q304 -95 320 -116Q337 -136 347 -148Q353 -142 346 -132Q340 -121 335 -115Q315 -89 289 -62Q263 -34 232 -16Q202 3 170 3ZM62 -32Q74 -32 96 -50Q117 -67 142 -94Q167 -120 189 -150Q211 -179 226 -204Q240 -228 240 -241Q240 -252 234 -256Q227 -260 217 -260Q201 -260 182 -248Q164 -237 153 -226Q141 -215 124 -192Q108 -168 92 -140Q76 -112 65 -86Q54 -60 54 -44Q54 -32 62 -32Z",73,[[306,-269,215,-268,135,-225,54,-128,32,-35,62,-24,119,-61,191,-128,255,-233],[295,-269,239,-192,183,-88,176,-29,207,-19,263,-48,343,-144]]],[1667,"M100 2Q70 2 59 -12Q48 -27 48 -48Q48 -76 60 -108Q73 -140 81 -158Q68 -144 56 -131Q44 -118 39 -112Q36 -108 34 -108Q32 -108 32 -113Q32 -121 37 -128Q51 -146 69 -166Q87 -186 104 -208Q124 -245 148 -294Q173 -344 200 -396Q226 -449 252 -494Q277 -538 297 -565Q314 -572 330 -583Q345 -594 360 -604Q376 -613 393 -613Q404 -613 410 -607Q415 -601 417 -593Q418 -590 418 -582Q418 -559 402 -526Q387 -493 366 -462Q346 -430 331 -410Q291 -354 249 -308Q207 -263 174 -232Q140 -202 125 -188Q118 -175 108 -154Q99 -132 92 -108Q85 -85 85 -65Q85 -48 93 -36Q101 -25 120 -25Q123 -25 126 -25Q129 -25 133 -26Q150 -29 170 -45Q190 -61 210 -82Q230 -103 246 -122Q253 -130 259 -138Q265 -145 267 -148Q274 -141 266 -130Q259 -120 254 -113Q247 -104 234 -88Q221 -73 204 -55Q185 -36 157 -17Q129 2 100 2ZM142 -228Q173 -254 220 -302Q268 -351 314 -420Q319 -428 330 -447Q342 -466 354 -490Q367 -515 376 -538Q385 -562 385 -579Q385 -595 376 -595Q365 -595 347 -576Q326 -554 300 -512Q273 -469 244 -417Q215 -365 188 -315Q162 -265 142 -228Z",57,[[30,-109,113,-208,210,-401,306,-553,378,-603,397,-561,346,-441,250,-321,137,-208,81,-136,67,-51,97,-16,169,-40,270,-148]]]],[[0,"M114 20Q83 20 55 2Q27 -16 13 -51Q8 -64 6 -79Q5 -94 5 -108V-121Q5 -128 6 -134Q8 -140 14 -140Q16 -140 16 -138Q16 -132 16 -126Q15 -120 15 -114Q15 -67 38 -43Q62 -19 97 -19Q132 -19 165 -39Q198 -59 226 -90Q249 -115 272 -155Q294 -195 318 -241Q286 -240 251 -238Q216 -237 187 -232Q178 -231 182 -237Q186 -243 197 -252Q208 -261 220 -268Q233 -275 241 -276Q258 -275 284 -274Q309 -274 334 -273Q356 -313 376 -354Q397 -396 415 -432Q425 -452 442 -472Q458 -493 478 -509Q499 -525 521 -529Q468 -527 412 -526Q355 -525 304 -511Q281 -505 263 -495Q245 -485 237 -470Q229 -455 229 -437Q229 -412 243 -401Q244 -400 244 -399Q244 -397 240 -395Q237 -393 234 -394Q225 -399 212 -418Q199 -438 196 -451Q193 -463 193 -473Q193 -499 210 -514Q227 -528 253 -534Q279 -541 306 -542Q333 -544 354 -544H465Q503 -544 531 -544Q559 -545 576 -548Q578 -548 579 -548Q580 -549 581 -549Q587 -549 587 -545Q587 -541 584 -538Q580 -534 578 -534Q547 -531 520 -507Q493 -483 471 -445Q465 -434 449 -404Q433 -374 414 -338Q395 -302 379 -271Q398 -270 410 -270Q423 -269 425 -269H572Q581 -269 606 -272Q630 -275 643 -281Q670 -333 698 -384Q726 -435 750 -476Q775 -516 789 -534Q806 -541 828 -551Q849 -561 870 -569Q892 -577 909 -577Q914 -577 920 -574Q925 -571 925 -568Q925 -563 905 -563Q895 -563 884 -560Q873 -556 856 -538Q842 -524 820 -490Q797 -457 771 -412Q745 -368 718 -319Q692 -270 669 -224Q646 -177 630 -140Q614 -102 609 -82Q608 -75 606 -66Q605 -58 605 -50Q605 -34 613 -22Q621 -10 643 -10Q659 -10 676 -16Q692 -22 705 -29Q741 -49 770 -84Q799 -118 817 -142Q820 -146 821 -146Q824 -146 824 -139Q824 -133 821 -128Q802 -101 771 -66Q740 -30 699 -7Q667 10 626 10Q595 10 572 -12Q550 -35 550 -67Q550 -83 556 -99Q565 -122 586 -165Q606 -208 632 -260Q622 -251 609 -244Q596 -237 584 -238Q553 -241 514 -242Q474 -242 412 -242H364Q336 -185 306 -130Q276 -76 244 -41Q219 -14 184 3Q149 20 114 20Z",76,[[238,-403,211,-471,259,-519,346,-534,480,-538,582,-547],[547,-542,461,-461,365,-288,288,-134,192,-38,115,-4,38,-29,12,-86,12,-142],[922,-570,855,-557,797,-503,711,-346,643,-230,592,-115,580,-48,615,-6,682,-15,759,-67,820,-138],[177,-234,259,-259,403,-259,576,-257,657,-265]]],[770,"M90 3Q80 3 73 -1Q66 -5 66 -16Q66 -30 74 -49Q81 -68 90 -87Q99 -106 105 -118Q117 -141 128 -164Q139 -187 147 -203Q155 -218 155 -223Q155 -231 144 -223Q132 -215 122 -207Q100 -186 76 -158Q52 -129 39 -112Q36 -108 34 -108Q32 -108 32 -113Q32 -121 37 -128Q51 -148 70 -172Q89 -196 109 -218Q128 -238 148 -257Q168 -276 199 -276Q220 -276 220 -260Q220 -246 208 -228Q201 -217 186 -191Q171 -165 156 -134Q140 -104 129 -78Q118 -52 118 -40Q118 -26 132 -26Q143 -26 159 -38Q175 -49 192 -65Q223 -95 248 -130Q274 -166 292 -199Q311 -232 322 -253Q324 -257 326 -262Q329 -268 335 -269Q341 -270 361 -270Q381 -270 398 -278H400Q403 -278 403 -275Q403 -267 390 -263Q378 -259 362 -239Q347 -219 332 -190Q317 -162 305 -132Q293 -102 287 -77Q281 -52 284 -40Q288 -26 298 -26Q311 -26 334 -42Q358 -58 383 -80Q408 -103 424 -122Q431 -130 437 -138Q443 -146 445 -148Q446 -147 447 -144Q448 -142 448 -140Q447 -133 443 -126Q439 -120 434 -115Q415 -90 388 -62Q362 -35 332 -16Q301 3 269 3Q259 3 246 -2Q234 -7 234 -24Q234 -37 241 -60Q248 -82 256 -104Q265 -127 271 -138Q258 -119 240 -96Q221 -72 202 -54Q177 -30 148 -14Q120 3 90 3Z",76,[[27,-109,104,-202,162,-242,204,-263],[204,-263,152,-154,96,-48,110,-17,181,-54,286,-163,344,-250,402,-279],[382,-269,306,-163,263,-48,286,-17,354,-54,448,-152]]],[1163,"M94 16Q76 16 56 11Q36 6 20 -6Q5 -17 0 -37Q-1 -40 -1 -46Q-1 -60 6 -77Q12 -94 22 -101Q26 -103 28 -101Q31 -99 29 -97Q28 -94 26 -90Q24 -85 23 -80Q20 -54 34 -34Q40 -26 48 -19Q57 -12 65 -7Q72 -3 82 -2Q92 0 102 0Q118 0 133 -4Q148 -8 155 -17Q168 -33 168 -53Q168 -68 160 -85Q152 -102 135 -121Q124 -133 114 -147Q104 -161 101 -177Q100 -180 100 -183Q99 -186 99 -189Q86 -170 72 -154Q59 -137 49 -125Q45 -119 42 -119Q40 -119 40 -123Q40 -132 48 -142Q56 -151 66 -164Q76 -178 82 -186Q99 -211 108 -226Q116 -240 126 -252Q137 -265 154 -273Q170 -281 188 -281Q209 -281 226 -274Q244 -268 245 -242Q245 -230 240 -218Q236 -205 231 -194Q228 -188 222 -186Q217 -183 217 -187Q217 -191 218 -196Q219 -201 219 -205Q219 -222 213 -235Q208 -249 198 -256Q188 -262 177 -262Q161 -262 146 -250Q131 -237 131 -217Q131 -215 131 -212Q131 -209 132 -207Q136 -191 156 -171Q176 -151 187 -136Q206 -110 206 -83Q206 -56 190 -34Q175 -11 150 2Q124 16 94 16Z",68,[[32,-115,95,-192,124,-215],[218,-186,224,-250,182,-273,134,-250,118,-196,153,-144,182,-77,162,-19,95,6,28,-19,11,-67,24,-104]]],[1395,"M94 16Q76 16 56 11Q36 6 20 -6Q5 -17 0 -37Q-1 -40 -1 -46Q-1 -60 6 -77Q12 -94 22 -101Q26 -103 28 -101Q31 -99 29 -97Q28 -94 26 -90Q24 -85 23 -80Q20 -54 34 -34Q40 -26 48 -19Q57 -12 65 -7Q72 -3 82 -2Q92 0 102 0Q118 0 133 -4Q148 -8 155 -17Q168 -33 168 -53Q168 -68 160 -85Q152 -102 135 -121Q124 -133 114 -147Q104 -161 101 -177Q100 -180 100 -183Q99 -186 99 -189Q86 -170 72 -154Q59 -137 49 -125Q45 -119 42 -119Q40 -119 40 -123Q40 -132 48 -142Q56 -151 66 -164Q76 -178 82 -186Q99 -211 108 -226Q116 -240 126 -252Q137 -265 154 -273Q170 -281 188 -281Q209 -281 226 -274Q244 -268 245 -242Q245 -230 240 -218Q236 -205 231 -194Q228 -188 222 -186Q217 -183 217 -187Q217 -191 218 -196Q219 -201 219 -205Q219 -222 213 -235Q208 -249 198 -256Q188 -262 177 -262Q161 -262 146 -250Q131 -237 131 -217Q131 -215 131 -212Q131 -209 132 -207Q136 -191 156 -171Q176 -151 187 -136Q206 -110 206 -83Q206 -56 190 -34Q175 -11 150 2Q124 16 94 16Z",68,[[32,-115,95,-192,124,-215],[218,-186,224,-250,182,-273,134,-250,118,-196,153,-144,182,-77,162,-19,95,6,28,-19,11,-67,24,-104]]],[1627,"M170 3Q160 3 153 -1Q146 -5 146 -16Q146 -30 153 -48Q160 -66 169 -84Q178 -101 185 -112Q150 -75 112 -42Q93 -26 70 -12Q47 2 21 2Q11 2 7 -4Q3 -11 3 -20Q3 -25 4 -27Q9 -66 29 -108Q49 -150 78 -187Q107 -224 137 -247Q171 -273 212 -273H327Q332 -273 332 -269Q332 -261 323 -261Q313 -261 303 -248Q293 -236 288 -228Q281 -217 266 -191Q251 -165 236 -134Q220 -104 209 -78Q198 -52 198 -40Q198 -26 212 -26Q227 -26 246 -40Q265 -54 284 -74Q304 -95 320 -116Q337 -136 347 -148Q353 -142 346 -132Q340 -121 335 -115Q315 -89 289 -62Q263 -34 232 -16Q202 3 170 3ZM62 -32Q74 -32 96 -50Q117 -67 142 -94Q167 -120 189 -150Q211 -179 226 -204Q240 -228 240 -241Q240 -252 234 -256Q227 -260 217 -260Q201 -260 182 -248Q164 -237 153 -226Q141 -215 124 -192Q108 -168 92 -140Q76 -112 65 -86Q54 -60 54 -44Q54 -32 62 -32Z",73,[[306,-269,215,-268,135,-225,54,-128,32,-35,62,-24,119,-61,191,-128,255,-233],[295,-269,239,-192,183,-88,176,-29,207,-19,263,-48,343,-144]]],[1921,"M242 -382Q228 -382 222 -391Q218 -396 218 -404Q218 -420 233 -430Q244 -436 253 -436Q268 -436 274 -427Q278 -422 278 -414Q278 -398 262 -388Q253 -382 242 -382ZM68 3Q58 3 52 -1Q45 -5 45 -16Q45 -30 52 -49Q60 -68 70 -87Q79 -106 84 -118Q91 -132 102 -154Q112 -177 122 -198Q131 -218 135 -226Q121 -211 102 -188Q82 -166 65 -145Q48 -124 39 -112Q36 -108 34 -108Q32 -108 32 -113Q32 -121 37 -128Q56 -152 80 -182Q103 -212 122 -238Q141 -263 146 -271Q157 -273 178 -277Q200 -281 208 -288Q211 -291 214 -291Q216 -291 216 -288Q217 -284 214 -280Q208 -273 193 -246Q178 -219 162 -186Q145 -154 131 -128Q117 -101 107 -76Q97 -51 97 -40Q97 -26 111 -26Q124 -26 144 -42Q165 -58 186 -80Q207 -103 223 -122Q228 -128 236 -136Q243 -145 245 -147Q247 -145 247 -140Q246 -133 242 -126Q238 -120 234 -115Q213 -89 188 -62Q163 -34 133 -16Q103 3 68 3Z",76,[[27,-109,115,-211,215,-292],[201,-279,144,-192,77,-58,88,-17,144,-42,246,-152],[232,-426,259,-392]]],[2113,"M40 15Q36 15 40 6Q45 -3 50 -14Q54 -25 59 -38Q69 -62 81 -92Q93 -122 104 -150Q115 -179 124 -200Q132 -220 135 -226Q121 -211 102 -188Q82 -166 65 -145Q48 -124 39 -112Q36 -108 34 -108Q32 -108 32 -113Q32 -121 37 -128Q56 -152 80 -182Q103 -212 122 -238Q141 -263 146 -271Q157 -273 178 -277Q200 -281 208 -288Q211 -291 214 -291Q216 -291 216 -288Q217 -284 214 -280Q208 -273 194 -248Q179 -222 162 -191Q146 -160 132 -135Q144 -151 158 -166Q172 -181 185 -195Q197 -207 218 -225Q239 -243 262 -258Q285 -273 302 -275Q306 -276 310 -276Q313 -276 315 -276Q337 -276 337 -260Q337 -248 324 -228Q317 -217 302 -192Q288 -166 274 -136Q259 -107 248 -82Q238 -56 238 -44Q238 -30 252 -30Q269 -30 290 -47Q310 -64 334 -90Q358 -117 382 -147Q384 -145 384 -140Q384 -133 380 -126Q375 -120 371 -115Q361 -102 344 -82Q328 -63 311 -44Q294 -26 280 -15Q270 -8 254 0Q238 8 222 8Q204 8 197 -2Q190 -11 190 -25Q190 -41 196 -59Q202 -77 210 -94Q217 -110 221 -118Q239 -153 254 -184Q269 -215 275 -228Q278 -234 278 -238Q278 -245 267 -239Q256 -233 240 -221Q225 -209 212 -198Q199 -186 195 -182Q158 -143 130 -96Q103 -48 84 2Q71 3 58 9Q45 15 40 15Z",76,[[27,-109,125,-221,215,-292],[150,-273,125,-173,67,-19,36,12],[115,-134,211,-221,321,-265],[321,-265,278,-163,217,-48,226,-17,298,-48,384,-152]]]]];
+const svg=$('#tracks'),el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const line=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+function measure(p){const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return c}
+function at(p,c,s){s=Math.max(0,Math.min(c.at(-1),s));let a=1,b=c.length-1;while(a<b){const m=a+b>>1;c[m]<s?a=m+1:b=m}const f=(s-c[a-1])/((c[a]-c[a-1])||1);return[p[a-1][0]+(p[a][0]-p[a-1][0])*f,p[a-1][1]+(p[a][1]-p[a-1][1])*f]}
+/* smooth curve through the given points */
+function smooth(q,n=9){if(q.length<3)return q;const o=[];for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],d=q[Math.min(q.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,u=t*t,v=u*t;o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*u+(3*b[k]-a[k]-3*c[k]+d[k])*v)))}}o.push(q.at(-1));return o}
+let strokes=[],main,stubs=[],wet,W,intro=calm?1e9:0,drawn=0,started=false;
+const mk=p=>{const c=measure(p);return{p,c,len:c.at(-1),d:line(p)}};
+const inked=(t,w,o={})=>{t.w=w;t.top=el('path',{d:t.d,fill:'none',stroke:'var(--ink)','stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round',...o});show(t,0);return t};
+const guide=(t,w)=>el('path',{d:t.d,fill:'none',stroke:'var(--line)','stroke-width':w,'stroke-dasharray':'2 9','stroke-linecap':'round'});
+function show(t,s){t.top.style.visibility=s>.5?'':'hidden';t.top.style.strokeDasharray=`${s} ${t.len+99}`}
+const dot=(x,y,r)=>el('circle',{cx:x,cy:y,r,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':2});
+function build(){
+ svg.replaceChildren();strokes=[];stubs=[];
+ const B=$('#board').getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-B.left,r:r.right-B.left,t:r.top-B.top,b:r.bottom-B.top,x:(r.left+r.right)/2-B.left,y:(r.top+r.bottom)/2-B.top}};
+ W=document.documentElement.clientWidth;const VH=innerHeight;svg.setAttribute('width',W);svg.setAttribute('height',B.height);
+ const small=W<=900,two=W<=760,n=box($('#name')),k=(n.r-n.l)/(two?2600:4800),lw=small?3:4,defs=el('defs',{});
+ const base=[[n.l-10*k,n.t+650*k],two?[n.l-10*k,n.t+1650*k]:[n.l+2240*k,n.t+650*k]];
+ NAME.forEach((G,wi)=>{const[ox,oy]=base[wi];G.forEach(([gx,d,w,S],gi)=>{
+  const id=`m${wi}${gi}`,m=el('mask',{id,maskUnits:'userSpaceOnUse',x:ox+(gx-500)*k,y:oy-900*k,width:2000*k,height:1400*k},defs),T=`translate(${ox+gx*k} ${oy}) scale(${k})`;
+  el('path',{d,transform:T,fill:'#ececee'});
+  const ink=el('g',{mask:`url(#${id})`});el('path',{d,transform:T,fill:'var(--ink)'},ink);
+  S.forEach((q,i)=>{const pts=[];for(let j=0;j<q.length;j+=2)pts.push([ox+(gx+q[j])*k,oy+q[j+1]*k]);const t=mk(smooth(pts));t.w=w*k;t.top=el('path',{d:t.d,fill:'none',stroke:'#fff','stroke-width':t.w,'stroke-linecap':'round','stroke-linejoin':'round'},m);t.ink=i===S.length-1?ink:null;show(t,0);strokes.push(t)})})});
+ // the flourish: lift the pen, then underline the name from left to right
+ const L=n.l+(two?300:1150)*k,uy=n.t+(two?1900:930)*k,R0=n.l+(two?2480:4700)*k,D=R0-L;
+ const fl=mk(smooth([[L+D*.05,uy+70*k],[L,uy+105*k],[L+D*.1,uy+75*k],[L+D*.45,uy+5*k],[L+D*.75,uy+20*k],[R0,uy-35*k]],22));
+ inked(fl,lw);strokes.push(fl);
+ // the line through the page
+ const s=fl.p.at(-1),R=[s],go=(x,y)=>{const a=R.at(-1),m=Math.max(1,Math.ceil(Math.hypot(x-a[0],y-a[1])/40));for(let i=1;i<=m;i++){const t=i/m,w=Math.sin(t*Math.PI)*0;R.push([a[0]+(x-a[0])*t+w,a[1]+(y-a[1])*t])}};
+ // flow from here to (x,y): an S curve, with a pen loop in the middle when it is wide
+ const flow=(x,y)=>{const a=R.at(-1),dx=x-a[0],dy=y-a[1],d=Math.sign(dx)||1,loop=Math.abs(dx)>(small?1e9:330)?26:0,win=Math.min(.14,loop*1.5/Math.abs(dx)),N=loop?320:90;for(let i=1;i<=N;i++){const t=i/N,u=1-t,bx=a[0]+dx*(3*u*t*t+t*t*t),by=a[1]+dy*(3*u*u*t*.75+3*u*t*t*.25+t*t*t);let q=0;if(loop&&Math.abs(t-.5)<win)q=(t-.5+win)/win*Math.PI;R.push([bx+d*Math.sin(q)*loop*1.25,by-(1-Math.cos(q))*loop])}};
+ const lanes=$$('[data-lane]').map(e=>box(e)),end=box($('#end')),out=small?W-24:W-(W-box($('.hero')).r)/2;
+ let prevB=box($('.hero')).b-10;
+ {const a=R.at(-1),q=smooth([a,[a[0]+(out-a[0])*.6,a[1]-14],[out-6,a[1]+60],[out,a[1]+130]],14);R.push(...q.slice(1))}
+ go(out,Math.max(prevB,R.at(-1)[1]+10));
+ lanes.forEach((l,i)=>{const a=R.at(-1);if(Math.abs(l.x-a[0])>3){const gap=l.t-a[1],top=i?a[1]+gap*.12:Math.max(a[1],l.t-150);go(a[0],top);flow(l.x,l.t-gap*(i?.06:0))}go(l.x,l.b)});
+ const a=R.at(-1),ex=end.r-4;
+ if(ex>a[0]){const rx=Math.min(W-24,Math.max(end.r+90,small?0:W*.8)),h=box($('#contact h2')).t;flow(rx,h-6);go(rx,end.y-70);R.push(...smooth([[rx,end.y-70],[rx-8,end.y-22],[rx-50,end.y+4],[(rx+ex)/2,end.y+8],[ex,end.y]],14).slice(1))}
+ else{go(a[0],end.y-60);R.push(...smooth([[a[0],end.y-60],[a[0]-6,end.y-20],[a[0]-26,end.y],[ex,end.y]],12).slice(1))}
+ main=mk(R);guide(main,2);
+ $$('[data-pin]').forEach(e=>{const b=box(e),l=box(e.closest('.job').querySelector('[data-lane]')),y=b.t+Math.min(70,(b.b-b.t)/2),to=l.x<b.x?b.l:b.r,t=mk(smooth([[l.x,y-16],[l.x+(to-l.x)*.35,y+3],[to,y]],10));t.y=y-16;t.v=0;t.job=e.closest('.job');stubs.push(t);guide(t,2)});
+ stubs.forEach(t=>{inked(t,lw*.8);dot(...t.p.at(-1),5)});inked(main,lw);
+ wet=el('path',{d:main.d,fill:'none',stroke:'#000000','stroke-width':lw+1.2,'stroke-linecap':'round','stroke-linejoin':'round'});
+ // scroll position at which the nib reaches each point
+ const max=B.height-VH-2,T=[0];for(let i=1;i<R.length;i++)T.push(Math.max(R[i][1]-VH*.6,T[i-1]+.3*(main.c[i]-main.c[i-1])));
+ T[T.length-1]=Math.min(T.at(-1),max);for(let i=T.length-2;i>=0;i--)T[i]=Math.max(0,Math.min(T[i],T[i+1]-.22*(main.c[i+1]-main.c[i])));
+ main.T=T;tip.dirty=true;
+}
+function target(y){const{T,c}=main;let a=1,b=T.length-1;while(a<b){const m=a+b>>1;T[m]<y?a=m+1:b=m}return c[a-1]+(c[a]-c[a-1])*Math.max(0,Math.min(1,(y-T[a-1])/((T[a]-T[a-1])||1)))}
+const tip={x:0,y:0,a:.7,k:1.2,lift:0,dirty:true},hop=(a,b)=>Math.min(260,Math.hypot(b[0]-a[0],b[1]-a[1])*.7);
+let prev=0,draw3=null;
+function frame(now){
+ requestAnimationFrame(frame);const dt=Math.min(50,now-prev);prev=now;if(!main)return;const y=scrollY;let p;
+ const gap=i=>i<strokes.length-1?hop(strokes[i].p.at(-1),strokes[i+1].p[0]):0,total=strokes.reduce((s,t,i)=>s+t.len+gap(i),0);
+ if(intro<total){
+  intro=y>60?total:intro+dt*total/6200;let r=intro;tip.lift=0;
+  strokes.forEach((t,i)=>{const g=gap(i);show(t,Math.max(0,Math.min(t.len,r)));if(t.ink&&r>=t.len)t.ink.removeAttribute('mask');
+   if(!p){if(r<=t.len)p=at(t.p,t.c,r);else if(r<=t.len+g&&g){const q=(r-t.len)/g,a=t.p.at(-1),b=strokes[i+1].p[0];p=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];tip.lift=Math.sin(q*Math.PI)*Math.min(18,g*.4)}}r-=t.len+g});p??=main.p[0];tip.dirty=true}
+ else{
+  if(!started){strokes.forEach(t=>{show(t,t.len);t.ink?.removeAttribute('mask')});started=true;tip.dirty=true}
+  const to=calm?main.len:target(y);if(Math.abs(to-drawn)>.3){drawn=calm?to:drawn+(to-drawn)*(1-Math.exp(-dt/110));tip.dirty=true;show(main,drawn)}
+  p=calm?main.p[0]:at(main.p,main.c,drawn);tip.lift=0;
+  const reach=at(main.p,main.c,drawn)[1];for(const t of stubs){const on=reach>=t.y;t.job.classList.toggle('on',on);const v=on?t.len:0;if(t.v!==v){t.v=calm?v:t.v+Math.sign(v-t.v)*Math.min(Math.abs(v-t.v),dt*.4);show(t,t.v);tip.dirty=true}}
+  $('#end').classList.toggle('on',drawn>main.len-6)}
+ if(y!==tip.sy){tip.sy=y;tip.dirty=true}
+ const home=drawn<40||calm,fin=drawn>main.len-90&&!calm,wa=home||fin?.72:(p[0]/W-.5)*1.15,ws=(home&&W>900?1.15:.86)*Math.max(.55,Math.min(1,W/1300));
+ if(Math.abs(wa-tip.a)+Math.abs(ws-tip.k)>.002){const f=calm?1:1-Math.exp(-dt/220);tip.a+=(wa-tip.a)*f;tip.k+=(ws-tip.k)*f;tip.dirty=true}
+ if(!tip.dirty)return;tip.dirty=false;[tip.x,tip.y]=p;
+ const h=Math.min(drawn,60);wet.style.visibility=!calm&&started&&drawn>1?'':'hidden';wet.style.strokeDasharray=`0 ${Math.max(0,drawn-h)} ${h} ${main.len+99}`;draw3?.();
+}
+(document.fonts?.ready??Promise.resolve()).then(()=>{build();requestAnimationFrame(frame)});
+let rt,lw0=innerWidth,lh=0;new ResizeObserver(()=>{const h=$('#board').offsetHeight;if(!main||(innerWidth===lw0&&Math.abs(h-lh)<2))return;lw0=innerWidth;lh=h;clearTimeout(rt);rt=setTimeout(()=>{build();started=false;show(main,drawn)},120)}).observe($('#board'));
+
+/* ---------- the pen, real-time 3D; the ink still draws if this cannot load ---------- */
+try{
+ const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js');
+ const r=new T.WebGLRenderer({canvas:$('#pen'),alpha:true,antialias:true}),scene=new T.Scene(),cam=new T.OrthographicCamera(0,1,0,-1,-3000,3000);
+ r.toneMapping=T.ACESFilmicToneMapping;
+ const env=new T.Scene();env.background=new T.Color(0x3a3a44);[[-6,4,4,2.4,10],[6,2,5,1,10],[0,-7,2,9,3]].forEach(([x,y,z,w,h])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(0xffffff).multiplyScalar(5),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)});
+ scene.environment=new T.PMREMGenerator(r).fromScene(env,.02).texture;
+ const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(-300,400,600);scene.add(key);
+ const pen=new T.Group(),mat=(c,m,ro)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:ro}),lathe=(pts,m,flat=1)=>{const g=new T.Mesh(new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),56),m);g.scale.z=flat;pen.add(g);return g};
+ const gold=mat(0xe0b04a,1,.22),resin=mat(0x15121d,.15,.16),ebon=mat(0x0c0b10,.1,.5);
+ // nib: a flattened gold leaf with shoulders, breather hole and slit
+ lathe([[.4,0],[1.3,3],[3.2,14],[6.4,32],[9.6,50],[11.2,62],[11,72],[9,86]],gold,.42);
+ const slit=new T.Mesh(new T.BoxGeometry(.9,46,.6),ebon);slit.position.set(0,26,2.9);slit.rotation.x=.082;pen.add(slit);
+ const hole=new T.Mesh(new T.CylinderGeometry(2.1,2.1,.8,24),ebon);hole.position.set(0,51,4.35);hole.rotation.x=Math.PI/2+.08;pen.add(hole);
+ const feed=lathe([[.6,14],[4,40],[6,78]],ebon,.7);feed.position.z=-3;
+ lathe([[9.6,74],[10.4,76],[11.4,92],[12.6,128],[13.6,134]],resin);lathe([[13.6,133],[15,134],[15,139],[14.4,140]],gold);
+ lathe([[14.4,139],[16.2,150],[17.4,190],[17.6,236],[17,262]],resin);
+ lathe([[17.4,258],[19.6,259],[19.8,263],[19.6,267]],gold);lathe([[19.4,266],[19.8,275],[19.8,281]],resin);lathe([[19.7,281],[20.2,282],[20.2,284],[19.7,285]],gold);
+ lathe([[19.7,285],[19.6,350],[18.4,392],[16.4,410]],resin);lathe([[16.6,409],[17,411],[16.8,415],[15.4,417]],gold);lathe([[15.4,416],[13.5,424],[8,430],[.01,432]],resin);
+ const clip=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[0,414,16],[0,411,24],[0,385,24],[0,320,22.5],[0,303,21.5]].map(p=>new T.Vector3(...p))),40,2.6,10),gold);clip.scale.x=1.5;pen.add(clip);const ball=new T.Mesh(new T.SphereGeometry(4,20,14),gold);ball.position.set(0,302,22);pen.add(ball);
+ pen.rotation.order='ZXY';scene.add(pen);
+ const shade=new T.Mesh(new T.LatheGeometry([[.01,0],[9,56],[11,92],[15,140],[18,236],[20,262],[19.6,350],[16,414],[.01,430]].map(p=>new T.Vector2(...p)),24),new T.MeshBasicMaterial({color:0x34333c,transparent:true,opacity:.16,depthWrite:false}));shade.renderOrder=-1;scene.add(shade);
+ let cw=0,ch=0;
+ draw3=()=>{const w=innerWidth,h=innerHeight;if(w!==cw||h!==ch){cw=w;ch=h;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.right=w;cam.bottom=-h;cam.updateProjectionMatrix()}
+  const x=tip.x,y=tip.y-scrollY-tip.lift;pen.position.set(x,-y,0);pen.rotation.set(.3,-.35,-tip.a);pen.scale.setScalar(tip.k);
+  shade.position.set(x+tip.lift*.8,-y-tip.lift*1.4,-900);shade.rotation.z=-tip.a-.2;shade.scale.setScalar(tip.k*.96);r.render(scene,cam)};
+ tip.dirty=true;
+}catch(e){$('#pen').remove()}
+</script>
+</body></html>
